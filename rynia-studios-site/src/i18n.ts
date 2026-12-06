@@ -215,12 +215,12 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     footer: {
-      heading: 'Let’s build something sharp.',
+      heading: 'Craft over bloat.',
       subheading:
         'Open to open-source collaboration, developer tool partnerships, and thoughtful conversations.',
       copyEmail: 'Copy email',
       emailCopied: 'Email copied!',
-      rights: '© 2026 Rynia Studios. Crafted in Turkey.',
+      rights: '© 2026 Rynia Studios · Craft over bloat.',
       privacy: 'Privacy Policy',
     },
   },
@@ -356,12 +356,12 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     footer: {
-      heading: 'Birlikte keskin işler üretelim.',
+      heading: 'Craft over bloat.',
       subheading:
         'Açık kaynak iş birliklerine, geliştirici aracı ortaklıklarına ve anlamlı sohbetlere her zaman açığız.',
       copyEmail: 'E-postayı kopyala',
       emailCopied: 'E-posta kopyalandı!',
-      rights: '© 2026 Rynia Studios. Türkiye’de sevgiyle üretildi.',
+      rights: '© 2026 Rynia Studios · Craft over bloat.',
       privacy: 'Gizlilik Politikası',
     },
   },
