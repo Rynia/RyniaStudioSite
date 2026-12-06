@@ -118,10 +118,13 @@ button {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: cover;
   display: block;
   flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .brand-sub {

@@ -14,14 +14,16 @@ function detectInitialLang(): Lang {
   return 'en';
 }
 
-function ryniaMarkSvg(): string {
+function ryniaMarkImg(): string {
   return `
-    <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#f4f1ea"/>
-      <path d="M21 48V27c0-4.4 3.4-7.5 7.8-7.5h11.7v7.4H30v21.1h-9z" fill="#151c16"/>
-      <path d="M30 20c0-7.4 6.2-11.8 13.8-11.8 0 7.4-4.6 12.6-13.8 11.8z" fill="#16a34a"/>
-      <path d="M29.2 20c-5.4 0-9.6-3.2-10.6-8.4 5.4-1 9.6 2.2 10.6 8.4z" fill="#4ade80"/>
-    </svg>
+    <img
+      class="brand-mark"
+      src="./rynia-icon.webp"
+      alt="Rynia Studios"
+      width="32"
+      height="32"
+      decoding="async"
+    />
   `;
 }
 
@@ -123,7 +125,7 @@ function renderApp(): void {
     <header class="site-header">
       <nav class="nav-pill" aria-label="Primary navigation">
         <a class="brand-link" href="#top">
-          ${ryniaMarkSvg()}
+          ${ryniaMarkImg()}
           <span>rynia <span class="brand-sub">studios</span></span>
         </a>
 
