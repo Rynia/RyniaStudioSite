@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Dental Studio — Estetik Diş Hekimliği &amp; Dijital Gülüş Tasarımı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --sage: #eef4f2;
+        --sage-deep: #dce9e4;
+        --teal: #0f2928;
+        --teal-mid: #1d534f;
+        --teal-soft: #2e706a;
+        --gold: #b8955c;
+        --ink: #132524;
+        --ink-muted: #586c6a;
+        --border: rgba(15, 41, 40, 0.09);
+        --shadow: 0 22px 54px rgba(15, 41, 40, 0.07);
+        --serif: 'Cormorant Garamond', Georgia, serif;
+        --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(850px 560px at 88% 4%, rgba(220, 233, 228, 0.72), transparent 62%),
+          radial-gradient(620px 440px at 8% 30%, rgba(184, 149, 92, 0.07), transparent 62%),
+          var(--bg);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+      }
+
+      /* Navbar */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(250, 249, 246, 0.84);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--teal);
+        display: grid;
+        place-items: center;
+        color: #faf9f6;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-name {
+        font-family: var(--serif);
+        font-size: 1.42rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--teal);
+      }
+
+      .brand-sub {
+        font-size: 0.67rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.9rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--teal);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .lang-pill {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--sage);
+        border: 1px solid var(--border);
+      }
+
+      .lang-pill button {
+        border: 0;
+        background: transparent;
+        padding: 0.28rem 0.62rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        cursor: pointer;
+      }
+
+      .lang-pill button.active {
+        background: var(--surface);
+        color: var(--teal);
+        box-shadow: 0 2px 6px rgba(15, 41, 40, 0.08);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.76rem 1.45rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-teal {
+        background: var(--teal);
+        color: #faf9f6;
+        box-shadow: 0 10px 26px rgba(15, 41, 40, 0.16);
+      }
+
+      .btn-teal:hover {
+        background: var(--teal-mid);
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        color: var(--teal);
+        border-color: rgba(15, 41, 40, 0.18);
+      }
+
+      .btn-outline:hover {
+        background: var(--sage);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 4.2rem 0 4.5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 3.4rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: 999px;
+        background: var(--sage);
+        border: 1px solid rgba(29, 83, 79, 0.14);
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--teal-mid);
+        margin-bottom: 1.4rem;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(2.8rem, 5.2vw, 4.45rem);
+        line-height: 1.04;
+        font-weight: 600;
+        color: var(--teal);
+        letter-spacing: -0.02em;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--teal-soft);
+        font-weight: 500;
+      }
+
+      .hero-desc {
+        margin: 1.35rem 0 2rem;
+        font-size: 1.04rem;
+        color: var(--ink-muted);
+        max-width: 520px;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 2.6rem;
+      }
+
+      .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        padding-top: 1.65rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .trust-num {
+        font-family: var(--serif);
+        font-size: 1.85rem;
+        font-weight: 700;
+        color: var(--teal);
+        line-height: 1.1;
+      }
+
+      .trust-label {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        margin-top: 0.2rem;
+      }
+
+      /* Hero Right — Luxury Clinic Visual Card */
+      .hero-visual {
+        position: relative;
+      }
+
+      .clinic-frame {
+        position: relative;
+        border-radius: 28px;
+        padding: 2rem;
+        background: linear-gradient(155deg, #102c2b 0%, #1a4743 58%, #245c56 100%);
+        color: #faf9f6;
+        box-shadow: 0 32px 72px rgba(15, 41, 40, 0.22);
+        overflow: hidden;
+      }
+
+      .clinic-frame::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 85% 15%, rgba(184, 149, 92, 0.24), transparent 44%),
+          linear-gradient(to right, rgba(250, 249, 246, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(250, 249, 246, 0.045) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
+        pointer-events: none;
+      }
+
+      .frame-top {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.6rem;
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.78rem;
+        border-radius: 999px;
+        background: rgba(250, 249, 246, 0.12);
+        border: 1px solid rgba(250, 249, 246, 0.18);
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #5eead4;
+      }
+
+      .frame-code {
+        font-size: 0.73rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(250, 249, 246, 0.65);
+      }
+
+      .smile-blueprint {
+        position: relative;
+        border-radius: 20px;
+        background: rgba(250, 249, 246, 0.07);
+        border: 1px solid rgba(250, 249, 246, 0.14);
+        padding: 1.35rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .blueprint-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.9rem;
+      }
+
+      .blueprint-title {
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .blueprint-tag {
+        font-size: 0.72rem;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(184, 149, 92, 0.24);
+        color: #f3dfb9;
+        font-weight: 600;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.7rem;
+        margin-top: 0.9rem;
+      }
+
+      .mini-stat {
+        padding: 0.7rem 0.8rem;
+        border-radius: 12px;
+        background: rgba(15, 41, 40, 0.42);
+        border: 1px solid rgba(250, 249, 246, 0.1);
+      }
+
+      .mini-stat small {
+        display: block;
+        font-size: 0.68rem;
+        color: rgba(250, 249, 246, 0.66);
+      }
+
+      .mini-stat strong {
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+
+      .appt-card {
+        position: relative;
+        border-radius: 18px;
+        background: #faf9f6;
+        color: var(--teal);
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .appt-info strong {
+        display: block;
+        font-size: 0.94rem;
+      }
+
+      .appt-info span {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .appt-pill {
+        padding: 0.36rem 0.78rem;
+        border-radius: 999px;
+        background: var(--sage);
+        color: var(--teal-mid);
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* Sections */
+      .section {
+        padding: 4.6rem 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+      }
+
+      .section-kicker {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 0.55rem;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(2.1rem, 3.6vw, 3rem);
+        line-height: 1.1;
+        color: var(--teal);
+      }
+
+      .section-sub {
+        margin: 0;
+        max-width: 440px;
+        color: var(--ink-muted);
+        font-size: 0.96rem;
+      }
+
+      /* Treatments Grid */
+      .treatments-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .treatment-card {
+        padding: 1.75rem;
+        border-radius: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transition: transform 200ms ease, border-color 200ms ease;
+      }
+
+      .treatment-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(29, 83, 79, 0.28);
+      }
+
+      .t-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: var(--sage);
+        color: var(--teal-mid);
+        display: grid;
+        place-items: center;
+        font-size: 1.15rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .treatment-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.14rem;
+        color: var(--teal);
+      }
+
+      .treatment-card p {
+        margin: 0 0 1.1rem;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+      }
+
+      .t-meta {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--teal-soft);
+      }
+
+      /* Booking Band */
+      .booking-band {
+        border-radius: 28px;
+        background: var(--teal);
+        color: #faf9f6;
+        padding: 3rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .booking-band h2 {
+        margin: 0.4rem 0 0.9rem;
+        font-family: var(--serif);
+        font-size: clamp(2rem, 3.4vw, 2.8rem);
+        line-height: 1.1;
+      }
+
+      .booking-band p {
+        margin: 0;
+        color: rgba(250, 249, 246, 0.76);
+      }
+
+      .booking-form {
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 1.6rem;
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      .booking-form input,
+      .booking-form select {
+        width: 100%;
+        padding: 0.78rem 0.95rem;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 41, 40, 0.16);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.9rem;
+      }
+
+      .form-msg {
+        display: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--teal-mid);
+        background: var(--sage);
+        padding: 0.65rem 0.9rem;
+        border-radius: 10px;
+      }
+
+      .form-msg.show {
+        display: block;
+      }
+
+      /* Reviews */
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .review-card {
+        padding: 1.65rem;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .stars {
+        color: var(--gold);
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .review-card p {
+        margin: 0 0 1.1rem;
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+      }
+
+      .reviewer strong {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--teal);
+      }
+
+      .reviewer span {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* Footer */
+      .footer {
+        padding: 2.4rem 0;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .hero-grid,
+        .booking-band {
+          grid-template-columns: 1fr;
+        }
+        .treatments-grid,
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3c-4 0-7 2.8-7 6.5 0 3.2 1.4 5.4 2.3 8.4.4 1.4 1.3 2.6 2.2 2.6 1 0 1.3-1.4 1.8-3 .2-.7.4-1.2.7-1.2s.5.5.7 1.2c.5 1.6.8 3 1.8 3 .9 0 1.8-1.2 2.2-2.6.9-3 2.3-5.2 2.3-8.4C19 5.8 16 3 12 3Z" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Aurelia</span>
+            <span class="brand-sub">Dental Studio</span>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#tedaviler">Tedaviler</a>
+          <a href="#yorumlar">Hasta Yorumları</a>
+          <a href="#randevu">Randevu</a>
+        </nav>
+
+        <div class="nav-right">
+          <div class="lang-pill" aria-label="Dil">
+            <button type="button" class="active">TR</button>
+            <button type="button">EN</button>
+          </div>
+          <a class="btn btn-teal" href="#randevu">Randevu Al</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Nişantaşı, İstanbul · Dijital Gülüş Tasarımı</span>
+            </div>
+            <h1 class="hero-title">
+              Doğal estetik, bilimsel <em>hassasiyet.</em>
+            </h1>
+            <p class="hero-desc">
+              Aurelia Dental Studio’da 3D dijital tarama, minimal invaziv estetik diş hekimliği ve sakin klinik deneyimiyle gülüşünüzü yüz oranlarınıza özel olarak tasarlıyoruz.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-teal" href="#randevu">Ücretsiz Ön Görüşme →</a>
+              <a class="btn btn-outline" href="#tedaviler">Tedavileri İncele</a>
+            </div>
+            <div class="trust-strip">
+              <div>
+                <div class="trust-num">4.9 / 5</div>
+                <div class="trust-label">640+ Doğrulanmış Hasta</div>
+              </div>
+              <div>
+                <div class="trust-num">14 Yıl</div>
+                <div class="trust-label">Uzman Hekim Kadrosu</div>
+              </div>
+              <div>
+                <div class="trust-num">3D iTero</div>
+                <div class="trust-label">Ağrısız Dijital Ölçüm</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="clinic-frame">
+              <div class="frame-top">
+                <span class="live-badge">
+                  <span class="live-dot"></span>
+                  Bugün 2 Müsait Randevu
+                </span>
+                <span class="frame-code">ISO-9001 · TR-IST</span>
+              </div>
+
+              <div class="smile-blueprint">
+                <div class="blueprint-header">
+                  <span class="blueprint-title">Dijital Gülüş Analizi</span>
+                  <span class="blueprint-tag">3D Simülasyon</span>
+                </div>
+                <svg viewBox="0 0 420 120" fill="none" style="width:100%;height:auto;display:block;">
+                  <path d="M18 82 C95 28, 325 28, 402 82" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 6" opacity="0.7" />
+                  <path d="M44 68 C122 36, 298 36, 376 68" stroke="#f3dfb9" stroke-width="2.2" />
+                  <circle cx="110" cy="48" r="5" fill="#5eead4" />
+                  <circle cx="210" cy="39" r="6" fill="#f3dfb9" />
+                  <circle cx="310" cy="48" r="5" fill="#5eead4" />
+                  <line x1="210" y1="12" x2="210" y2="108" stroke="rgba(250,249,246,0.22)" stroke-dasharray="3 4" />
+                  <text x="210" y="98" text-anchor="middle" fill="rgba(250,249,246,0.72)" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Altın Oran Simetri Eksenleri · %99.2 Uyum</text>
+                </svg>
+                <div class="metric-row">
+                  <div class="mini-stat">
+                    <small>Tedavi Süresi</small>
+                    <strong>3–5 Gün</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <small>Ağrı Skoru</small>
+                    <strong>Minimal</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <small>Garanti</small>
+                    <strong>10 Yıl</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="appt-card">
+                <div class="appt-info">
+                  <strong>Dt. Selin Karahan · Estetik Uzmanı</strong>
+                  <span>Ön Muayene &amp; 3D Tarama · 30 dk</span>
+                </div>
+                <span class="appt-pill">Online Onay</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tedaviler">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Uzmanlık Alanlarımız</div>
+              <h2 class="section-title">Her gülüşe özel bilimsel yaklaşım.</h2>
+            </div>
+            <p class="section-sub">
+              Modern dijital diş hekimliği protokolleriyle doğal görünümü koruyan, uzun ömürlü ve konforlu tedaviler.
+            </p>
+          </div>
+
+          <div class="treatments-grid">
+            <article class="treatment-card">
+              <div class="t-icon">✦</div>
+              <h3>Dijital Gülüş Tasarımı</h3>
+              <p>Tedaviye başlamadan önce 3D tarama ile yeni gülüşünüzü ekran üzerinde ve ağız içi provada birebir görün.</p>
+              <span class="t-meta">2 Seans · Kişiye Özel Plan</span>
+            </article>
+            <article class="treatment-card">
+              <div class="t-icon">◈</div>
+              <h3>Porselen Lamina (Veneer)</h3>
+              <p>Diş dokusuna minimum müdahale ile doğal ışık geçirgenliğine sahip, ince yaprak porselen uygulamaları.</p>
+              <span class="t-meta">4–5 Gün · E.max Porselen</span>
+            </article>
+            <article class="treatment-card">
+              <div class="t-icon">◎</div>
+              <h3>Şeffaf Plak (Ortodonti)</h3>
+              <p>Tel görünümü olmadan, çıkarılabilir ve tamamen şeffaf dijital plaklarla konforlu diş hizalama.</p>
+              <span class="t-meta">6–12 Ay · 3D Takip</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="randevu">
+        <div class="container">
+          <div class="booking-band">
+            <div>
+              <div class="section-kicker" style="color:#f3dfb9;">Hızlı Online Randevu</div>
+              <h2>İlk muayenenizi 30 saniyede planlayın.</h2>
+              <p>
+                Hekim asistanımız seçtiğiniz tarih ve saat aralığı için aynı gün içinde WhatsApp veya telefonla dönüş yapar.
+              </p>
+            </div>
+            <form class="booking-form" id="booking-form">
+              <div class="form-row">
+                <input type="text" placeholder="Adınız Soyadınız" required />
+                <input type="tel" placeholder="Telefon (05XX ...)" required />
+              </div>
+              <div class="form-row">
+                <select aria-label="Tedavi seçimi">
+                  <option>Dijital Gülüş Tasarımı</option>
+                  <option>Porselen Lamina</option>
+                  <option>Şeffaf Plak / Ortodonti</option>
+                  <option>Genel Muayene &amp; 3D Tarama</option>
+                </select>
+                <input type="date" aria-label="Tarih" />
+              </div>
+              <button type="submit" class="btn btn-teal">Randevu Talebi Oluştur</button>
+              <div class="form-msg" id="form-msg">
+                ✓ Talebiniz alındı! Klinik koordinatörümüz en kısa sürede dönüş yapacaktır.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="yorumlar">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Hasta Deneyimleri</div>
+              <h2 class="section-title">Sakin, şeffaf ve güven veren süreç.</h2>
+            </div>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“İlk kez bir diş kliniğinde hiç gerilmedim. 3D simülasyonla sonucu önceden görmek tüm endişemi aldı.”</p>
+              <div class="reviewer">
+                <strong>Zeynep A.</strong>
+                <span>Porselen Lamina · Nişantaşı</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“Randevu saatinde dakik alındı, her aşama net anlatıldı. Şeffaf plak sürecim tam planlandığı gibi bitti.”</p>
+              <div class="reviewer">
+                <strong>Kerem D.</strong>
+                <span>Şeffaf Plak · İstanbul</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>“Londra’dan geldim, 5 günde tüm dijital gülüş tasarımım doğal ve ağrısız şekilde tamamlandı.”</p>
+              <div class="reviewer">
+                <strong>Claire M.</strong>
+                <span>Smile Design · London, UK</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© 2026 Aurelia Dental Studio · Teşvikiye, Nişantaşı / İstanbul</span>
+        <span>Konsept Web Tasarım Vitrini · Rynia Studio</span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('form-msg').classList.add('show');
+      });
+    </script>
+  </body>
+</html>
