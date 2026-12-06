@@ -141,8 +141,8 @@ function renderApp(): void {
             <button type="button" class="lang-btn ${currentLang === 'en' ? 'is-active' : ''}" data-lang="en">EN</button>
             <button type="button" class="lang-btn ${currentLang === 'tr' ? 'is-active' : ''}" data-lang="tr">TR</button>
           </div>
-          <a class="btn btn-nav" href="https://rynia.github.io/wirepulse/" target="_blank" rel="noopener noreferrer">
-            ${t.nav.cta} ↗
+          <a class="btn btn-nav" href="#contact">
+            ${t.nav.cta} →
           </a>
         </div>
       </nav>
@@ -166,8 +166,8 @@ function renderApp(): void {
             <p class="hero-subtitle">${t.hero.subtitle}</p>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://rynia.github.io/wirepulse/" target="_blank" rel="noopener noreferrer">
-                ${t.hero.primaryCta} ↗
+              <a class="btn btn-primary" href="#contact">
+                ${t.hero.primaryCta} →
               </a>
               <a class="btn btn-secondary" href="#projects">
                 ${t.hero.secondaryCta} ↓
@@ -336,6 +336,8 @@ function renderApp(): void {
             <p class="footer-sub">${t.footer.subheading}</p>
           </div>
           <div class="footer-email-row">
+            <a class="btn btn-nav" href="https://www.fiverr.com/ryniastudio" target="_blank" rel="noopener noreferrer">Fiverr ↗</a>
+            <a class="btn btn-secondary" href="https://bionluk.com/ryniaa" target="_blank" rel="noopener noreferrer">Bionluk ↗</a>
             <a class="email-chip" href="mailto:ryniastudios@gmail.com">ryniastudios@gmail.com</a>
             <button
               type="button"
