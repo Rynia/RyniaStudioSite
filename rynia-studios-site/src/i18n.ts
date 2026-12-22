@@ -23,6 +23,30 @@ export interface Copy {
     statDepsLabel: string;
     statDepsValue: string;
     stat3dHint: string;
+    pipelineHeader: string;
+    pipelineLive: string;
+    logLines: Array<{
+      cmd: string;
+      status: string;
+      time: string;
+    }>;
+  };
+  bento: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    coreLabel: string;
+    coreSub: string;
+    coreNodes: [string, string, string];
+    metricsTitle: string;
+    metrics: Array<{
+      label: string;
+      value: string;
+      percent: number;
+    }>;
+    zeroLabel: string;
+    zeroDesc: string;
+    zeroFootnote: string;
   };
   flagship: {
     kicker: string;
@@ -33,6 +57,7 @@ export interface Copy {
     highlights: string[];
     copyHint: string;
     copied: string;
+    copyMcpHint: string;
     openStudio: string;
     viewGithub: string;
     viewNpm: string;
@@ -72,6 +97,14 @@ export interface Copy {
       body: string;
     }>;
   };
+  ctaCard: {
+    kicker: string;
+    title: string;
+    placeholder: string;
+    button: string;
+    hint: string;
+    subject: string;
+  };
   footer: {
     heading: string;
     subheading: string;
@@ -93,36 +126,62 @@ export const COPY: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: 'INDEPENDENT WEB & SOFTWARE STUDIO · TURKEY',
-      titleStart: 'Crafting fast, minimalist ',
-      titleAccent: 'websites',
-      titleEnd: ' & open-source tools.',
+      titleStart: 'The handoffs ',
+      titleAccent: 'ship themselves.',
+      titleEnd: '',
       subtitle:
-        'We design zero-bloat landing pages, interactive 3D web showcases, and deterministic TypeScript software with calm craftsmanship.',
+        'Rynia Studios builds zero-bloat landing pages, bespoke e-commerce storefronts, and deterministic open-source tools — from idea to live production in days.',
       primaryCta: 'Start a Project',
       secondaryCta: 'Explore Our Work',
       statFlagshipLabel: 'Services',
-      statFlagshipValue: 'Landing Pages & 3D Web',
+      statFlagshipValue: 'Web, Storefronts & 3D',
       statLicenseLabel: 'Flagship OSS',
-      statLicenseValue: 'wirepulse (MIT)',
+      statLicenseValue: 'wirepulse v0.5.1',
       statDepsLabel: 'Workflow',
       statDepsValue: 'Live Preview First',
       stat3dHint: 'Interactive 3D · Move cursor',
+      pipelineHeader: 'RYNIA PIPELINE · LIVE',
+      pipelineLive: 'READY',
+      logLines: [
+        { cmd: 'wirepulse compile --csp-safe', status: 'PASS', time: '14ms' },
+        { cmd: 'lighthouse perf audit', status: '99/100', time: '1.2s' },
+        { cmd: 'deploy -> production ready', status: 'LIVE', time: '200 OK' },
+      ],
+    },
+    bento: {
+      kicker: '01 · STUDIO TELEMETRY',
+      title: 'A sprint, seen from Rynia.',
+      subtitle:
+        'Clean architecture, sharp motion, and zero wasted kilobytes — every release is measured before it ships.',
+      coreLabel: 'RYNIA CORE',
+      coreSub: 'Design · Build · Ship',
+      coreNodes: ['Brand Brief', 'Vite + TS', 'Live CDN'],
+      metricsTitle: 'Quality Benchmarks',
+      metrics: [
+        { label: 'Lighthouse Performance', value: '99%', percent: 99 },
+        { label: 'GitHub CSP-Safe SVG', value: '100%', percent: 100 },
+        { label: 'Mobile Responsiveness', value: '100%', percent: 100 },
+      ],
+      zeroLabel: 'runtime dependencies',
+      zeroDesc: 'Runtime dependencies in our core open-source compilers.',
+      zeroFootnote: 'Pure standard-library TypeScript · MIT',
     },
     flagship: {
-      kicker: '01 · CURRENT FLAGSHIP',
-      badge: 'OPEN SOURCE · MIT',
+      kicker: '02 · CURRENT FLAGSHIP · v0.5.1',
+      badge: 'OPEN SOURCE · MIT · MCP',
       title: 'wirepulse',
-      tagline: 'Zero-JS animated architecture SVGs for GitHub READMEs.',
+      tagline: 'Zero-JS animated architecture SVGs & built-in MCP server.',
       description:
-        'Compile a clean .wp DSL, Mermaid flowcharts, or any public GitHub repository into pure CSS-animated SVGs that run natively inside GitHub READMEs — with automatic Light & Dark mode adaptation and a zero-backend visual studio.',
+        'Compile a clean .wp DSL, Mermaid flowcharts, Docker Compose files, or any public GitHub repository into pure CSS-animated SVGs that run natively inside GitHub READMEs. v0.5.1 adds a Docker Compose importer, stack cards, and an Official MCP Registry-listed stdio server.',
       highlights: [
         'Pure SVG + CSS animations — 100% GitHub CSP-safe, zero JavaScript',
-        'Auto-analyzes any GitHub repository or Mermaid diagram in seconds',
-        'Ships as CLI, TypeScript library, GitHub Marketplace Action & Web Studio',
-        'Automatic prefers-color-scheme light/dark themes & reduced-motion support',
+        'Built-in zero-dependency MCP server (npx -y wirepulse mcp) for AI agents',
+        'Self-contained SVGs with extractable source (npx wirepulse extract)',
+        'Automatic prefers-color-scheme light/dark themes & GitHub Marketplace Action',
       ],
-      copyHint: 'Copy CLI command',
+      copyHint: 'Copy Studio CLI',
       copied: 'Copied!',
+      copyMcpHint: 'Copy MCP CLI',
       openStudio: 'Open Live Studio',
       viewGithub: 'GitHub Repo',
       viewNpm: 'npm Package',
@@ -131,11 +190,22 @@ export const COPY: Record<Lang, Copy> = {
       previewCaption: 'Rendered with pure SVG + CSS keyframes — zero scripts required.',
     },
     projects: {
-      kicker: '02 · ENGINEERING SUITE',
+      kicker: '03 · SELECTED WORK & SUITE',
       title: 'Built with restraint & zero bloat.',
       subtitle:
-        'Focused open-source packages, developer CLIs, and calm interactive experiments.',
+        'Live client storefronts, minimalist brand showcases, and focused open-source developer tools.',
       items: [
+        {
+          id: 'cunda-enginarcisi',
+          name: 'Özmenler Cunda Enginarcısı',
+          category: 'E-Commerce Storefront · Food & Harvest',
+          status: 'Live Site',
+          description:
+            'Custom farm-to-table storefront for an Aegean family producer — official Shopier-linked cart flow, interactive 14-photo harvest carousel, TÜRKAK-accredited lab report lightbox, and Netlify Forms SMS waitlist.',
+          tags: ['E-Commerce', 'Netlify Forms', 'SEO'],
+          url: 'https://cunda-enginarcisi.netlify.app',
+          linkLabel: 'Open Live Site',
+        },
         {
           id: 'aurelia-dental',
           name: 'Aurelia Dental Studio',
@@ -188,11 +258,11 @@ export const COPY: Record<Lang, Copy> = {
       archiveDescription:
         'Our earliest studio project — a local-first, zero-waste smart kitchen assistant and pantry OS built with React Native & TypeScript.',
       archiveNote:
-        'Shelved as an archived milestone as our studio shifted its focus toward open-source developer tools and compilers.',
+        'Shelved as an archived milestone as our studio shifted its focus toward open-source developer tools and web craftsmanship.',
       archiveLink: 'View Archive on GitHub',
     },
     vision: {
-      kicker: '03 · STUDIO VISION',
+      kicker: '04 · STUDIO VISION',
       title: 'Why Rynia exists.',
       subtitle:
         'Software gets noisy when every small tool pulls in megabytes of bloat. We take the opposite path.',
@@ -210,14 +280,22 @@ export const COPY: Record<Lang, Copy> = {
         {
           num: '03',
           title: 'Calm Craftsmanship',
-          body: 'Inspired by botanical minimalism and precision industrial design — every interface, motion curve, and CLI flag is shaped with restraint.',
+          body: 'Inspired by industrial precision and restrained motion — every interface, scroll curve, and CLI flag is shaped to feel effortless.',
         },
       ],
     },
+    ctaCard: {
+      kicker: 'START A BUILD',
+      title: '...the project you want shipped right.',
+      placeholder: 'Tell us what you are building (e.g. brand site, storefront)...',
+      button: 'Send Brief',
+      hint: 'Opens your email client pre-filled to ryniastudios@gmail.com',
+      subject: 'Project Inquiry — Rynia Studios',
+    },
     footer: {
-      heading: 'Craft over bloat.',
+      heading: 'rynia studios',
       subheading:
-        'Open to open-source collaboration, developer tool partnerships, and thoughtful conversations.',
+        'Open to bespoke web projects, developer tool partnerships, and thoughtful open-source collaborations.',
       copyEmail: 'Copy email',
       emailCopied: 'Email copied!',
       rights: '© 2026 Rynia Studios · Craft over bloat.',
@@ -234,36 +312,62 @@ export const COPY: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: 'BAĞIMSIZ WEB & YAZILIM STÜDYOSU · TÜRKİYE',
-      titleStart: 'Hızlı, minimalist ',
-      titleAccent: 'web siteleri',
-      titleEnd: ' ve açık kaynak yazılımlar.',
+      titleStart: 'Fikirden yayına ',
+      titleAccent: 'kusursuz akış.',
+      titleEnd: '',
       subtitle:
-        'Markalar ve girişimler için sıfır şişkinlikli landing page’ler, 60fps interaktif 3D vitrinler ve deterministik TypeScript araçları üretiyoruz.',
+        'Rynia Studios olarak markalar için sıfır şişkinlikli web siteleri, özel e-ticaret vitrinleri ve deterministik açık kaynak araçları inşa ediyoruz.',
       primaryCta: 'Proje Başlat',
       secondaryCta: 'İşlerimizi İncele',
       statFlagshipLabel: 'Hizmetler',
-      statFlagshipValue: 'Landing Page & 3D Web',
+      statFlagshipValue: 'Web, E-Ticaret & 3D',
       statLicenseLabel: 'Amiral Gemisi',
-      statLicenseValue: 'wirepulse (MIT)',
+      statLicenseValue: 'wirepulse v0.5.1',
       statDepsLabel: 'Süreç',
       statDepsValue: 'Teslim Öncesi Canlı Demo',
       stat3dHint: 'İnteraktif 3D · İmleci hareket ettir',
+      pipelineHeader: 'RYNIA PIPELINE · CANLI',
+      pipelineLive: 'HAZIR',
+      logLines: [
+        { cmd: 'wirepulse compile --csp-safe', status: 'PASS', time: '14ms' },
+        { cmd: 'lighthouse perf audit', status: '99/100', time: '1.2s' },
+        { cmd: 'deploy -> production ready', status: 'CANLI', time: '200 OK' },
+      ],
+    },
+    bento: {
+      kicker: '01 · STÜDYO TELEMETRİSİ',
+      title: 'Rynia’da bir teslimat.',
+      subtitle:
+        'Temiz mimari, akıcı mikro animasyonlar ve gereksiz yük olmadan yüksek hız — her yayın ölçülerek çıkar.',
+      coreLabel: 'RYNIA CORE',
+      coreSub: 'Tasarla · Kodla · Yayınla',
+      coreNodes: ['Marka Analizi', 'Vite + TS', 'Hızlı CDN'],
+      metricsTitle: 'Kalite Standartları',
+      metrics: [
+        { label: 'Lighthouse Performans', value: '99%', percent: 99 },
+        { label: 'GitHub CSP Güvenli SVG', value: '100%', percent: 100 },
+        { label: 'Mobil Uyumluluk', value: '100%', percent: 100 },
+      ],
+      zeroLabel: 'harici bağımlılık',
+      zeroDesc: 'Açık kaynak çekirdek araçlarımızda sıfır çalışma zamanı bağımlılığı.',
+      zeroFootnote: 'Saf standart TypeScript · MIT',
     },
     flagship: {
-      kicker: '01 · GÜNCEL AMİRAL GEMİSİ',
-      badge: 'AÇIK KAYNAK · MIT',
+      kicker: '02 · GÜNCEL AMİRAL GEMİSİ · v0.5.1',
+      badge: 'AÇIK KAYNAK · MIT · MCP',
       title: 'wirepulse',
-      tagline: 'GitHub README’leri için sıfır JS’li animasyonlu mimari SVG’ler.',
+      tagline: 'Sıfır JS’li animasyonlu mimari SVG’ler ve dahili MCP sunucusu.',
       description:
-        'Temiz bir .wp DSL’ini, Mermaid diyagramlarını veya herhangi bir herkese açık GitHub reposunu; GitHub README içinde doğal olarak çalışan, Light/Dark moda otomatik uyum sağlayan saf CSS animasyonlu SVG’lere dönüştürür.',
+        'Temiz bir .wp DSL’ini, Mermaid diyagramlarını, Docker Compose dosyalarını veya herhangi bir herkese açık GitHub reposunu saf CSS animasyonlu SVG’lere dönüştürür. v0.5.1 sürümü; Docker Compose içe aktarıcı, stack kartları ve Resmi MCP Registry’de yayınlanan sıfır bağımlılıklı stdio MCP sunucusuyla gelir.',
       highlights: [
         'Saf SVG + CSS animasyonu — GitHub CSP ile %100 uyumlu, sıfır JavaScript',
-        'Herhangi bir GitHub reposunu veya Mermaid akışını saniyeler içinde analiz eder',
-        'CLI, TypeScript kütüphanesi, GitHub Marketplace Action ve Web Studio bir arada',
-        'Otomatik açık/koyu tema uyumu ve reduced-motion erişilebilirlik desteği',
+        'AI ajanları için dahili sıfır bağımlılıklı MCP sunucusu (npx -y wirepulse mcp)',
+        'Kaynağını içinde taşıyan SVG çıktıları (npx wirepulse extract)',
+        'Otomatik Light/Dark tema uyumu ve GitHub Marketplace Action desteği',
       ],
-      copyHint: 'CLI komutunu kopyala',
+      copyHint: 'Studio CLI Kopyala',
       copied: 'Kopyalandı!',
+      copyMcpHint: 'MCP CLI Kopyala',
       openStudio: 'Canlı Studio’yu Aç',
       viewGithub: 'GitHub Reposu',
       viewNpm: 'npm Paketi',
@@ -272,11 +376,22 @@ export const COPY: Record<Lang, Copy> = {
       previewCaption: 'Saf SVG + CSS keyframe ile çalışır — hiçbir JavaScript kodu gerekmez.',
     },
     projects: {
-      kicker: '02 · MÜHENDİSLİK PAKETLERİ',
+      kicker: '03 · SEÇİLMİŞ İŞLER & ARAÇLAR',
       title: 'Ölçülü, hızlı ve gereksiz yükten arınmış.',
       subtitle:
-        'Odaklanmış açık kaynak kütüphaneler, geliştirici CLI araçları ve sakin interaktif deneyler.',
+        'Canlı müşteri vitrinleri, minimalist marka siteleri ve odaklanmış açık kaynak geliştirici araçları.',
       items: [
+        {
+          id: 'cunda-enginarcisi',
+          name: 'Özmenler Cunda Enginarcısı',
+          category: 'E-Ticaret Vitrini · Gıda & Üretici',
+          status: 'Canlı Site',
+          description:
+            'Ege aile üreticisi için özel e-ticaret vitrini: Shopier bağlantılı sepet akışı, 14 fotoğraflı interaktif hasat galerisi, büyütülebilir TÜRKAK onaylı laboratuvar raporu lightbox’ı ve Netlify Forms SMS bekleme listesi.',
+          tags: ['E-Ticaret', 'Netlify Forms', 'SEO'],
+          url: 'https://cunda-enginarcisi.netlify.app',
+          linkLabel: 'Canlı Siteyi Aç',
+        },
         {
           id: 'aurelia-dental',
           name: 'Aurelia Dental Studio',
@@ -329,11 +444,11 @@ export const COPY: Record<Lang, Copy> = {
       archiveDescription:
         'Stüdyonun ilk projesi — React Native ve TypeScript ile geliştirilmiş, local-first sıfır atık akıllı mutfak ve kiler asistanı.',
       archiveNote:
-        'Odağımız açık kaynak geliştirici araçları ve derleyicilere kaydığı için stüdyo tarihçemizde arşivlenmiş bir ilk dönem projesi olarak yer alıyor.',
+        'Odağımız açık kaynak geliştirici araçları ve web zanaatkârlığına kaydığı için stüdyo tarihçemizde arşivlenmiş bir ilk dönem projesi olarak yer alıyor.',
       archiveLink: 'Arşivi GitHub’da Gör',
     },
     vision: {
-      kicker: '03 · STÜDYO VİZYONU',
+      kicker: '04 · STÜDYO VİZYONU',
       title: 'Rynia neden var?',
       subtitle:
         'Küçücük araçlar bile megabaytlarca gereksiz bağımlılıkla şişerken biz tam tersi yolu seçiyoruz.',
@@ -351,14 +466,22 @@ export const COPY: Record<Lang, Copy> = {
         {
           num: '03',
           title: 'Sakin Zanaatkârlık',
-          body: 'Botanik minimalizmden ve hassas endüstriyel tasarımdan ilham alıyoruz — her piksel, her geçiş ve her CLI komutu ölçülü bir sadelikle şekillenir.',
+          body: 'Hassas endüstriyel tasarımdan ve ölçülü hareketlerden ilham alıyoruz — her piksel, her geçiş ve her CLI komutu yalın bir güç taşır.',
         },
       ],
     },
+    ctaCard: {
+      kicker: 'PROJENİ BAŞLAT',
+      title: '...kusursuzca yayına almak istediğin proje.',
+      placeholder: 'Kısaca fikrinden bahset (ör. marka sitesi, e-ticaret)...',
+      button: 'Özet Gönder',
+      hint: 'ryniastudios@gmail.com adresine hazır e-posta taslağı açar',
+      subject: 'Proje Talebi — Rynia Studios',
+    },
     footer: {
-      heading: 'Craft over bloat.',
+      heading: 'rynia studios',
       subheading:
-        'Açık kaynak iş birliklerine, geliştirici aracı ortaklıklarına ve anlamlı sohbetlere her zaman açığız.',
+        'Özel web projelerine, geliştirici aracı ortaklıklarına ve anlamlı açık kaynak iş birliklerine her zaman açığız.',
       copyEmail: 'E-postayı kopyala',
       emailCopied: 'E-posta kopyalandı!',
       rights: '© 2026 Rynia Studios · Craft over bloat.',
