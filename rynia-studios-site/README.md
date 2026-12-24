@@ -1,71 +1,33 @@
-# 🏛️ Rynia Studios — Interactive 3D Web Showcase
-### *Immersive 3D Spatial Experience built with Three.js, GSAP, Lenis & Vite.*
+# Rynia Studios website
 
-<p align="center">
-  <a href="https://ryniastudios.netlify.app"><img src="https://img.shields.io/badge/Live_Showcase-ryniastudios.netlify.app-000000?style=for-the-badge&logo=netlify&logoColor=00C7B7" alt="Live Site" /></a>
-  <img src="https://img.shields.io/badge/Three.js-WebGL_3D-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
-  <img src="https://img.shields.io/badge/GSAP-Animation_Engine-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP" />
-  <img src="https://img.shields.io/badge/Lenis-Smooth_Scroll-7C3AED?style=for-the-badge" alt="Lenis" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-Bundler-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-</p>
+Source of [ryniastudios.netlify.app](https://ryniastudios.netlify.app). Vite and TypeScript, no UI framework. Turkish is served at `/` and English at `/en/`, both as static HTML rendered at build time.
 
----
-
-## 🌐 Overview
-
-This repository houses the official interactive web showcase for **[Rynia Studios](https://ryniastudios.netlify.app)** — an independent software and systems engineering laboratory crafting ambient software, local-first mobile operating systems ([KALANLA](https://github.com/Rynia/KALANLA)), and high-performance WebGL viewports.
-
----
-
-## ✨ Features & Architecture
-
-* 🎮 **Real-time Three.js Canvas:** GPU-accelerated 3D meshes, custom shaders, and dynamic lighting.
-* 📜 **Inertial Smooth Scrolling:** Powered by `@studio-freight/lenis` for buttery 60 FPS viewport transitions.
-* 🎬 **Timeline Choreography:** Procedural camera movements and element transitions coordinated via `GSAP`.
-* ⚡ **Zero-Lag Bundling:** Instant HMR and lightweight production builds powered by `Vite` and strict `TypeScript`.
-* 📱 **Adaptive Viewports:** Seamless responsive scaling across mobile touchscreens and ultra-wide desktop displays.
-
----
-
-## 🚀 Local Development Setup
-
-To run the showcase locally on your machine:
+## Development
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/Rynia/RyniaStudioSite.git
-cd RyniaStudioSite/rynia-studios-site
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local development server
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # type check, then build to dist/
+npm run preview
 ```
 
-Visit `http://localhost:5173` in your browser.
+## Structure
 
----
+- `src/data.ts`: every fact, link and version number. Edit wirepulse metrics and pull request statuses here only.
+- `src/copy.ts`: Turkish and English text.
+- `src/render.ts`: HTML templates, used by `vite.config.ts` at build time.
+- `src/main.ts`: browser script for the mobile menu and copy buttons.
+- `public/demos/aurelia/`: concept demo, excluded from search.
+- `public/privacy.html`: privacy policy of an older mobile app. Store listings may link to it, so keep the URL.
+- `public/studio-privacy.html`: privacy page of this website.
 
-## 📂 Project Structure
+## Images
 
 ```bash
-rynia-studios-site/
-├── public/                 # 3D models, textures, audio, and static brand assets
-├── src/
-│   ├── components/         # Three.js scene canvas, UI overlays, and navigation
-│   ├── styles/             # Titanium dark theme & responsive layout styles
-│   ├── utils/              # Math helpers, camera lerp, and asset loaders
-│   └── main.ts             # Animation loops, Lenis ticker, and scene initialization
-├── index.html              # HTML5 entry with metadata and OpenGraph tags
-├── package.json            # Dependencies and build scripts
-└── vite.config.ts          # Vite build optimizations
+node scripts/capture-work.mjs   # screenshots of the live Cunda site
+node scripts/build-og.mjs       # social image and demo thumbnail
 ```
 
----
+Both scripts need Chrome. Set `CHROME_PATH` if it is not in the default Windows location.
 
-## 📄 License & Attribution
-
-* **License:** MIT © 2026 [Muharrem Özmen (@Rynia)](https://github.com/Rynia)
-* **Maintained by:** [Rynia Studios](https://ryniastudios.netlify.app)
+Deployment settings are in `netlify.toml` at the repository root.

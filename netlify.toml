@@ -1,13 +1,10 @@
 [build]
-  command = ""
-  publish = "rynia-studios-site/dist"
+  base = "rynia-studios-site"
+  command = "npm ci && npm run build"
+  publish = "dist"
 
+# Only content-hashed files live in /_app, so they are safe to cache forever.
 [[headers]]
-  for = "/frames/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/assets/*"
+  for = "/_app/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

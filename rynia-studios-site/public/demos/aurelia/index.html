@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>Aurelia Dental Studio — Estetik Diş Hekimliği &amp; Dijital Gülüş Tasarımı</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,6 +67,37 @@
       .container {
         width: min(1160px, calc(100% - 2.5rem));
         margin-inline: auto;
+      }
+
+      /* Demo disclosure */
+      .demo-notice {
+        padding: 0.8rem 0;
+        background: #fff4d6;
+        border-bottom: 1px solid #d9b75f;
+        color: #3d2c05;
+        font-size: 0.9rem;
+      }
+
+      .demo-notice .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1.5rem;
+      }
+
+      .demo-notice p {
+        margin: 0;
+        max-width: 52rem;
+      }
+
+      .demo-notice a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
 
       /* Navbar */
@@ -661,9 +694,28 @@
           grid-template-columns: 1fr;
         }
       }
+
+      @media (max-width: 400px) {
+        .lang-pill {
+          display: none;
+        }
+        .form-row,
+        .hero-grid > * {
+          min-width: 0;
+        }
+      }
     </style>
   </head>
   <body>
+    <aside class="demo-notice" aria-label="Demo uyarısı">
+      <div class="container">
+        <p>
+          <strong>Bu bir tasarım demosudur. Gerçek randevu oluşturulmaz ve bilgileriniz gönderilmez.</strong>
+          Klinik, hekim, puan ve yorumlar kurgusaldır.
+        </p>
+        <a href="/">Rynia Studios’a dön</a>
+      </div>
+    </aside>
     <header class="header">
       <div class="container nav">
         <a class="brand" href="#">
@@ -825,7 +877,7 @@
                 Hekim asistanımız seçtiğiniz tarih ve saat aralığı için aynı gün içinde WhatsApp veya telefonla dönüş yapar.
               </p>
             </div>
-            <form class="booking-form" id="booking-form">
+            <form class="booking-form" id="booking-form" autocomplete="off">
               <div class="form-row">
                 <input type="text" placeholder="Adınız Soyadınız" required />
                 <input type="tel" placeholder="Telefon (05XX ...)" required />
@@ -840,9 +892,7 @@
                 <input type="date" aria-label="Tarih" />
               </div>
               <button type="submit" class="btn btn-teal">Randevu Talebi Oluştur</button>
-              <div class="form-msg" id="form-msg">
-                ✓ Talebiniz alındı! Klinik koordinatörümüz en kısa sürede dönüş yapacaktır.
-              </div>
+              <div class="form-msg" id="form-msg" role="status"></div>
             </form>
           </div>
         </div>
@@ -897,7 +947,10 @@
     <script>
       document.getElementById('booking-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        document.getElementById('form-msg').classList.add('show');
+        const message = document.getElementById('form-msg');
+        message.textContent = 'Bu bir demo formudur. Randevu oluşturulmadı ve bilgileriniz gönderilmedi.';
+        message.classList.add('show');
+        e.target.reset();
       });
     </script>
   </body>
