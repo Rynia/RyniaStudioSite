@@ -233,10 +233,14 @@ function aurelia(t: Copy): string {
       </section>`;
 }
 
-function studio(t: Copy): string {
+function studio(lang: Lang, t: Copy): string {
   const principles = t.studio.principles
     .map(([title, body]) => `<li><h3>${esc(title)}</h3><p>${esc(body)}</p></li>`)
     .join('');
+  const direction = t.studio.direction
+    .map(([label, body]) => `<div><dt>${esc(label.toLocaleUpperCase(lang))}</dt><dd>${esc(body)}</dd></div>`)
+    .join('');
+  const storyParagraphs = t.studio.story.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
   return `<section class="section" id="studio" aria-labelledby="studio-title">
         <div class="container">
           <div class="section__head">
@@ -244,6 +248,16 @@ function studio(t: Copy): string {
             <p class="statement">${esc(t.studio.body)}</p>
           </div>
           <ul class="principles">${principles}</ul>
+          <dl class="direction">${direction}</dl>
+          <div class="origin">
+            <div class="origin__head">
+              <p class="eyebrow">${esc(t.studio.story.eyebrow.toLocaleUpperCase(lang))}</p>
+              <h3>${esc(t.studio.story.title)}</h3>
+            </div>
+            <div class="origin__body">
+              ${storyParagraphs}
+            </div>
+          </div>
         </div>
       </section>`;
 }
@@ -297,7 +311,7 @@ export function renderBody(lang: Lang): string {
       </section>
       ${openSource(lang, t)}
       ${aurelia(t)}
-      ${studio(t)}
+      ${studio(lang, t)}
       ${contact(t)}
     </main>
     ${footer(t)}

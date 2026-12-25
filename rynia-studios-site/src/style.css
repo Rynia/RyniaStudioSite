@@ -815,6 +815,65 @@ figcaption,
   }
 }
 
+.direction {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(40px, 5vw, 56px);
+}
+
+.direction div {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.direction dt {
+  margin-bottom: 10px;
+  color: var(--lime);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.direction dd {
+  color: var(--ink-secondary);
+}
+
+.origin {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(44px, 6vw, 64px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--border);
+}
+
+.origin__head .eyebrow {
+  margin-bottom: 12px;
+}
+
+.origin__head h3 {
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+}
+
+.origin__body {
+  display: grid;
+  gap: 16px;
+  max-width: 60ch;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 768px) {
+  .direction {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 6vw, 80px);
+  }
+
+  .origin {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+}
+
 /* Contact */
 
 .contact h2 {

@@ -82,6 +82,28 @@ const tr = {
       ['Canlı önizleme', 'İşin gidişatını açıp gezebildiğin bir bağlantıdan takip edersin.'],
       ['Yalın geliştirme', 'Siteye yalnızca gereken kod girer. Bu sayfada da UI framework’ü yok.'],
     ],
+    direction: [
+      [
+        'Misyon',
+        'Markalar için gereksiz ağırlıklardan arınmış, hızlı ve anlaşılır web vitrinleri; geliştiriciler içinse sıfır bağımlılıklı, kurulumsuz çalışan açık kaynak araçları üretmek.',
+      ],
+      [
+        'Vizyon',
+        'Büyük ajans kalabalığına ya da şişkin yazılım yığınlarına ihtiyaç duymadan; Türkiye’den çıkıp hem yerel üreticilere hem de küresel açık kaynak ekosistemine güven veren bağımsız bir mühendislik stüdyosu olarak büyümek.',
+      ],
+    ],
+    story: {
+      eyebrow: 'İsim hikâyesi',
+      title: 'Rynia nereden geliyor?',
+      paragraphs: [
+        'Rynia öyle derin ya da mistik bir anlam peşinde koşarken ortaya çıkmadı; her şey oldukça basit bir kullanıcı adı arayışıyla başladı.',
+        '2019 civarlarında, özellikle pandemi döneminde Discord’da ve internet ortamında çok fazla vakit geçiriyordum. O dönem dikkatimi çeken bir şey vardı: bazı insanların kullandığı takma isimler o kadar oturmuş ve kendilerine yakışıyordu ki, sıradan bir kullanıcı adı olmaktan çıkıp doğrudan kimliklerinin bir parçası hâline gelmişti.',
+        'Ben de üzerime tam oturacak, uzun süre sıkılmadan kullanabileceğim sade bir isim aramaya başladım. Pek çok isim denedim, beğenmeyip sildim, yenilerini türettim. Bu arayışta Polonya’nın Mazovya Voyvodalığı’nda, Varşova’nın kuzeyindeki Zegrzyńskie Gölü kıyısında yer alan Rynia köyünün adıyla karşılaştım. Hem bu sakin göl kıyısı yerleşiminin hissinden hem de kelimenin harflerinden ve telaffuzundan etkilenip kullanıcı adımı Rynia koydum.',
+        'Zaman geçtikçe bu ismi her yerde kullanmaya başladım. Bulunduğum sunucularda, sohbetlerde ve ilk projelerimde artık adım Rynia olmuştu. Yıllar içinde hayatımda pek çok şey değişti ama bu isim hep sabit kaldı.',
+        'Rynia Studios’u kurarken bu ismi taşımamın sebebi de tam olarak bu geçmiş. Bana başladığım bir işi yarıda bırakmamayı, sabırla üzerine katarak inşa etmeyi hatırlatıyor. Her şey ilk günden kusursuz olmak zorunda değil; adım adım deneyerek ve geliştirerek ilerlemek yeterli.',
+        'Kısacası internette ufak bir takma isim arayışıyla başlayan bu hikâye, önce yıllarca taşıdığım bir kimliğe, bugün de açık kaynak yazılım araçları ve hızlı web ürünleri geliştirdiğim stüdyomun adına dönüştü.',
+      ],
+    },
   },
   contact: {
     title: 'Projeni konuşalım.',
@@ -183,6 +205,27 @@ const en: Copy = {
       ['Live preview', 'You follow progress through a link you can open and click around.'],
       ['Lean development', 'Only the code a site needs goes in. This page has no UI framework either.'],
     ],
+    direction: [
+      [
+        'Mission',
+        'Build fast, uncluttered web storefronts for brands and zero-dependency open-source tools for developers.',
+      ],
+      [
+        'Vision',
+        'Grow as an independent engineering studio from Türkiye — earning trust from local producers and the global open-source community alike, without agency bloat or heavy stacks.',
+      ],
+    ],
+    story: {
+      eyebrow: 'Origin story',
+      title: 'Where does “Rynia” come from?',
+      paragraphs: [
+        'Rynia did not start as a deep or mystical concept — it began with a simple search for a nickname.',
+        'Around 2019, especially during the pandemic, I was spending a lot of time on Discord and online communities. One thing stood out to me: some people had handles that fit them so naturally that they stopped feeling like usernames and became part of who they were.',
+        'I wanted a clean name I could stick with for years. After trying and discarding plenty of ideas, I came across Rynia, a small village in Poland’s Masovian Voivodeship on the shore of Lake Zegrzyńskie, north of Warsaw. Drawn to both the quiet feel of the place and the simplicity of the word itself, I made it my handle.',
+        'Over time, it followed me into every server, conversation and project. A lot changed over the years, but the name stayed constant.',
+        'Carrying it into Rynia Studios is a reminder not to abandon what I start, and to keep building patiently layer by layer. Nothing has to be perfect on day one — steady iteration is enough. What began as a small nickname search grew into an identity I carried for years, and today into the name of the studio where I build open-source tools and fast web products.',
+      ],
+    },
   },
   contact: {
     title: 'Let’s talk about your project.',

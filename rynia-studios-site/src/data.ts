@@ -23,11 +23,11 @@ export const SOCIAL = {
 } as const;
 
 export const WIREPULSE = {
-  version: '0.6.1',
-  downloads: '1,000+',
-  contributors: 5,
-  testsPassed: 64,
-  testsTotal: 64,
+  version: '0.7.0',
+  downloads: '2,100+',
+  contributors: 10,
+  testsPassed: 72,
+  testsTotal: 72,
   runtimeDependencies: 0,
   command: 'npx wirepulse studio',
   repo: 'https://github.com/Rynia/wirepulse',
@@ -78,9 +78,9 @@ export const CONTRIBUTIONS: { checkedAt: string; items: Contribution[] } = {
     },
     {
       repo: 'kwitosse/graphspotlight',
-      number: 387,
+      number: 431,
       title: 'feat(examples): add Restore sample button to GEXF example',
-      status: 'Open',
+      status: 'Merged',
     },
   ],
 };
