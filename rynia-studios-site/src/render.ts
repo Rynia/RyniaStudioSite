@@ -178,6 +178,7 @@ function wirepulse(t: Copy): string {
                   ${external(w.studio, t.wirepulse.studio, t, 'button')}
                   ${external(w.repo, 'GitHub', t)}
                   ${external(w.npm, 'npm', t)}
+                  ${external(SOCIAL.discord, 'Discord', t)}
                 </div>
               </div>
               <div>
@@ -280,6 +281,7 @@ function footer(t: Copy): string {
   const links = (
     [
       ['GitHub', SOCIAL.github],
+      ['Discord', SOCIAL.discord],
       ['Instagram', SOCIAL.instagram],
       ['X', SOCIAL.x],
       ['Fiverr', SOCIAL.fiverr],

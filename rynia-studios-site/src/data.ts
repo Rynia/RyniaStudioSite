@@ -16,6 +16,7 @@ export const SITE = {
 
 export const SOCIAL = {
   github: 'https://github.com/Rynia',
+  discord: 'https://ryniastudios.com.tr/discord/studio',
   instagram: 'https://www.instagram.com/ryniastudio/',
   x: 'https://x.com/RyniaStudio',
   fiverr: 'https://www.fiverr.com/ryniastudio',
@@ -25,7 +26,7 @@ export const SOCIAL = {
 export const WIREPULSE = {
   version: '0.7.0',
   downloads: '2,100+',
-  contributors: 10,
+  contributors: 11,
   testsPassed: 72,
   testsTotal: 72,
   runtimeDependencies: 0,
