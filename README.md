@@ -1,6 +1,6 @@
 # Rynia Studios
 
-Source of [ryniastudios.netlify.app](https://ryniastudios.netlify.app), the website of an independent web and software studio. The site is static HTML in Turkish (`/`) and English (`/en/`), built with Vite and TypeScript and no UI framework.
+Source of [ryniastudios.pages.dev](https://ryniastudios.pages.dev), the website of an independent web and software studio. The site is static HTML in Turkish (`/`) and English (`/en/`), built with Vite and TypeScript and no UI framework.
 
 ## Development
 
@@ -15,7 +15,7 @@ npm run build    # type check, then build to dist/
 ## Structure
 
 - `rynia-studios-site/`: the website. Its [README](rynia-studios-site/README.md) describes the source files and image scripts.
-- `netlify.toml`: build and cache settings for Netlify.
+- `rynia-studios-site/public/_headers`: cache headers for Cloudflare Pages.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Rynia Studios website
 
-Source of [ryniastudios.netlify.app](https://ryniastudios.netlify.app). Vite and TypeScript, no UI framework. Turkish is served at `/` and English at `/en/`, both as static HTML rendered at build time.
+Source of [ryniastudios.pages.dev](https://ryniastudios.pages.dev). Vite and TypeScript, no UI framework. Turkish is served at `/` and English at `/en/`, both as static HTML rendered at build time.
 
 ## Development
 
@@ -30,4 +30,4 @@ node scripts/build-og.mjs       # social image and demo thumbnail
 
 Both scripts need Chrome. Set `CHROME_PATH` if it is not in the default Windows location.
 
-Deployment settings are in `netlify.toml` at the repository root.
+Hosted on Cloudflare Pages with cache headers in `public/_headers`.
