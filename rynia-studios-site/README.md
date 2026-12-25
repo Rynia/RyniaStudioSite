@@ -1,6 +1,6 @@
 # Rynia Studios website
 
-Source of [ryniastudios.pages.dev](https://ryniastudios.pages.dev). Vite and TypeScript, no UI framework. Turkish is served at `/` and English at `/en/`, both as static HTML rendered at build time.
+Source of [ryniastudios.com.tr](https://ryniastudios.com.tr). Vite and TypeScript, no UI framework. Turkish is served at `/` and English at `/en/`, both as static HTML rendered at build time.
 
 ## Development
 

@@ -5,7 +5,7 @@ export type Lang = 'tr' | 'en';
 
 export const SITE = {
   name: 'Rynia Studios',
-  origin: 'https://ryniastudios.pages.dev',
+  origin: 'https://ryniastudios.com.tr',
   slogan: 'Craft over bloat.',
   email: 'ryniastudios@gmail.com',
   themeColor: '#090c0a',

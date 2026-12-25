@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ryniastudios.pages.dev/sitemap.xml
+Sitemap: https://ryniastudios.com.tr/sitemap.xml

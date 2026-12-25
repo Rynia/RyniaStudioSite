@@ -1,6 +1,6 @@
 # Rynia Studios
 
-Source of [ryniastudios.pages.dev](https://ryniastudios.pages.dev), the website of an independent web and software studio. The site is static HTML in Turkish (`/`) and English (`/en/`), built with Vite and TypeScript and no UI framework.
+Source of [ryniastudios.com.tr](https://ryniastudios.com.tr), the website of an independent web and software studio. The site is static HTML in Turkish (`/`) and English (`/en/`), built with Vite and TypeScript and no UI framework.
 
 ## Development
 
