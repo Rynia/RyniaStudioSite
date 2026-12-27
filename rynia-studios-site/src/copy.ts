@@ -73,6 +73,7 @@ const tr = {
     kind: 'Konsept çalışma · Klinik web tasarımı',
     body: 'Hayali bir diş kliniği için tasarım demosu. Gerçek bir müşteri işi değil.',
     link: 'Demoyu aç',
+    alt: 'Aurelia Dental Studio demosunun masaüstü ana sayfası',
   },
   studio: {
     title: 'Stüdyo',
@@ -118,7 +119,7 @@ const tr = {
     email: 'E-posta adresini kopyala',
     command: 'Komutu kopyala',
   },
-  footer: { label: 'Alt bağlantılar', privacy: 'Gizlilik' },
+  footer: { label: 'Alt bağlantılar', privacy: 'Gizlilik', cookies: 'Çerez', terms: 'Kullanım Koşulları' },
 };
 
 export type Copy = typeof tr;
@@ -194,8 +195,9 @@ const en: Copy = {
   },
   aurelia: {
     kind: 'Concept work · Clinic web design',
-    body: 'A design demo for a fictional dental clinic, in Turkish. Not client work.',
+    body: 'A design demo for a fictional dental clinic in Turkish and English. Not client work.',
     link: 'Open the demo',
+    alt: 'Desktop home page of the Aurelia Dental Studio demo',
   },
   studio: {
     title: 'Studio',
@@ -240,7 +242,7 @@ const en: Copy = {
     email: 'Copy email address',
     command: 'Copy command',
   },
-  footer: { label: 'Footer links', privacy: 'Privacy' },
+  footer: { label: 'Footer links', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of Use' },
 };
 
 export const COPY: Record<Lang, Copy> = { tr, en };

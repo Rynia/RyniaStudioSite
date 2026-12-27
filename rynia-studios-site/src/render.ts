@@ -19,6 +19,9 @@ const external = (href: string, label: string, t: Copy, className = 'link'): str
 const copyButton = (value: string, label: string, t: Copy): string =>
   `<button class="copy" type="button" data-copy="${esc(value)}" data-done="${esc(t.copy.done)}" data-failed="${esc(t.copy.failed)}" aria-label="${esc(label)}" hidden>${esc(t.copy.action)}</button>`;
 
+// Stops Cloudflare from rewriting the address into a /cdn-cgi/ link that returns 404 without JS.
+const plainEmail = (html: string): string => `<!--email_off-->${html}<!--/email_off-->`;
+
 const work = (name: string, width: number, height: number, alt: string, sizes: string): string =>
   `<img src="/assets/work/${name}-1440.webp" srcset="/assets/work/${name}-800.webp 800w, /assets/work/${name}-1440.webp 1440w" sizes="${sizes}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async" />`;
 
@@ -89,7 +92,7 @@ function header(lang: Lang, t: Copy): string {
   return `<header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="${SITE.paths[lang]}" aria-label="${esc(t.nav.home)}">
-          <img src="/rynia-icon.webp" width="28" height="28" alt="" />
+          <img src="/assets/rynia-mascot.svg" width="22" height="35" alt="" />
           <span>${SITE.name}</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(t.nav.open)}" data-open="${esc(t.nav.open)}" data-close="${esc(t.nav.close)}">
@@ -97,7 +100,7 @@ function header(lang: Lang, t: Copy): string {
         </button>
         <nav class="site-nav" id="site-nav" aria-label="${esc(t.nav.label)}">
           <a href="#work">${esc(t.nav.work)}</a>
-          <a href="#wirepulse">wirepulse</a>
+          <a href="#wirepulse">Wirepulse</a>
           <a href="#open-source">${esc(t.nav.openSource)}</a>
           <div class="language" role="group" aria-label="${esc(t.nav.language)}">${language('tr')}<span aria-hidden="true">/</span>${language('en')}</div>
           <a class="site-nav__contact" href="#contact">${esc(t.nav.contact)}</a>
@@ -223,13 +226,13 @@ function openSource(lang: Lang, t: Copy): string {
 function aurelia(t: Copy): string {
   return `<section class="concept" aria-labelledby="aurelia-title">
         <div class="container concept__row">
-          <img src="/assets/work/aurelia-480.webp" width="480" height="300" alt="" loading="lazy" decoding="async" />
+          ${work('aurelia', 1440, 900, t.aurelia.alt, '(min-width: 1200px) 680px, (min-width: 768px) 55vw, 92vw')}
           <div>
             <p class="case__kind">${esc(t.aurelia.kind)}</p>
             <h2 id="aurelia-title" lang="en">${AURELIA.name}</h2>
             <p class="body">${esc(t.aurelia.body)}</p>
+            ${external(AURELIA.url, t.aurelia.link, t, 'button')}
           </div>
-          ${external(AURELIA.url, t.aurelia.link, t)}
         </div>
       </section>`;
 }
@@ -242,7 +245,7 @@ function studio(lang: Lang, t: Copy): string {
     .map(([label, body]) => `<div><dt>${esc(label.toLocaleUpperCase(lang))}</dt><dd>${esc(body)}</dd></div>`)
     .join('');
   const storyParagraphs = t.studio.story.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
-  return `<section class="section" id="studio" aria-labelledby="studio-title">
+  return `<section class="section studio" id="studio" aria-labelledby="studio-title">
         <div class="container">
           <div class="section__head">
             <h2 id="studio-title">${esc(t.studio.title)}</h2>
@@ -270,9 +273,9 @@ function contact(t: Copy): string {
           <p class="lead">${esc(t.contact.body)}</p>
           <div class="actions">
             ${external(SOCIAL.instagram, t.contact.instagram, t, 'button button--primary')}
-            <a class="button" href="mailto:${SITE.email}">${esc(t.contact.email)} ${OUT}</a>
+            ${plainEmail(`<a class="button" href="mailto:${SITE.email}">${esc(t.contact.email)} ${OUT}</a>`)}
           </div>
-          <div class="email"><span>${SITE.email}</span>${copyButton(SITE.email, t.copy.email, t)}</div>
+          <div class="email">${plainEmail(`<span>${SITE.email}</span>`)}${copyButton(SITE.email, t.copy.email, t)}</div>
         </div>
       </section>`;
 }
@@ -290,10 +293,13 @@ function footer(t: Copy): string {
   )
     .map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> ${esc(t.newTab)}</span></a></li>`)
     .join('');
+  const legal = (['privacy', 'cookies', 'terms'] as const)
+    .map((key) => `<li><a href="${SITE[key]}">${esc(t.footer[key])}</a></li>`)
+    .join('');
   return `<footer class="site-footer">
       <div class="container site-footer__inner">
         <p>© 2026 ${SITE.name}</p>
-        <nav aria-label="${esc(t.footer.label)}"><ul>${links}<li><a href="${SITE.privacy}">${esc(t.footer.privacy)}</a></li></ul></nav>
+        <nav aria-label="${esc(t.footer.label)}"><ul>${links}${legal}</ul></nav>
       </div>
     </footer>`;
 }

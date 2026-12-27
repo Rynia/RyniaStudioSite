@@ -1,0 +1,26 @@
+# Rynia Studios
+
+> Independent one-person web and software studio from Türkiye, run by Muharrem Özmen. Builds fast websites for brands and zero-runtime-dependency open-source tools for developers. Slogan: "Craft over bloat."
+
+## Pages
+
+- [Ana sayfa (Türkçe)](https://ryniastudios.com.tr/): work, open-source contributions, studio story and contact
+- [Home (English)](https://ryniastudios.com.tr/en/): the same content in English
+
+## Open source
+
+- [wirepulse](https://github.com/Rynia/wirepulse): turns code repositories, Mermaid charts and Docker Compose files into animated SVG architecture diagrams for READMEs, without JavaScript. MIT.
+- [vibebrake](https://github.com/Rynia/vibebrake): deterministic Claude Code hooks that catch A→B→A→B rewrite loops and add human checkpoints. No AI, no runtime dependencies. MIT.
+
+## Live work
+
+- [Özmenler Cunda Enginarcısı](https://cunda-enginarcisi.pages.dev): ordering site for a family brand growing artichokes and olives around Ayvalık and Gömeç
+
+## Contact
+
+- Email: ryniastudios@gmail.com
+
+## Optional
+
+- [Aurelia Dental Studio](https://ryniastudios.com.tr/demos/aurelia/): design demo for a fictional clinic, not client work
+- [Privacy / KVKK](https://ryniastudios.com.tr/studio-privacy)

@@ -19,15 +19,16 @@ npm run preview
 - `src/main.ts`: browser script for the mobile menu and copy buttons.
 - `public/demos/aurelia/`: concept demo, excluded from search.
 - `public/privacy.html`: privacy policy of an older mobile app. Store listings may link to it, so keep the URL.
-- `public/studio-privacy.html`: privacy page of this website.
+- `public/studio-privacy.html`, `cerez-politikasi.html`, `kullanim-kosullari.html`: privacy (KVKK), cookie and terms pages of this website.
+- `public/_headers`: cache and security headers. Update the main CSP hash when the inline script in the TR or EN homepage changes. Aurelia uses a separate policy with local CSS, JS and fonts.
 
 ## Images
 
 ```bash
 node scripts/capture-work.mjs   # screenshots of the live Cunda site
-node scripts/build-og.mjs       # social image and demo thumbnail
+node scripts/build-og.mjs       # social image and demo screenshots
 ```
 
 Both scripts need Chrome. Set `CHROME_PATH` if it is not in the default Windows location.
 
-Hosted on Cloudflare Pages with cache headers in `public/_headers`.
+Hosted on Cloudflare Pages.

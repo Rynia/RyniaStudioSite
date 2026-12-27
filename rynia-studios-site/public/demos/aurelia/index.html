@@ -1,957 +1,327 @@
 <!doctype html>
+<!-- 3x phones get roughly 2x images (min-resolution in sizes): half the bytes, no visible loss. -->
+<!-- Turkish is the source text. English lives beside it in data-en / data-en-* and is applied by app.js. -->
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Aurelia Dental Studio | Fictional design demo by Rynia Studios">Aurelia Dental Studio | Rynia Studios kurgusal tasarım demosu</title>
+    <meta name="description" content="Nişantaşı’nda kurgusal bir diş kliniği için hazırlanmış web tasarımı. Rynia Studios portfolyo çalışması." data-en-content="A website designed for a fictional dental practice in Nişantaşı, Istanbul. A Rynia Studios portfolio piece." />
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>Aurelia Dental Studio — Estetik Diş Hekimliği &amp; Dijital Gülüş Tasarımı</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #faf9f6;
-        --surface: #ffffff;
-        --sage: #eef4f2;
-        --sage-deep: #dce9e4;
-        --teal: #0f2928;
-        --teal-mid: #1d534f;
-        --teal-soft: #2e706a;
-        --gold: #b8955c;
-        --ink: #132524;
-        --ink-muted: #586c6a;
-        --border: rgba(15, 41, 40, 0.09);
-        --shadow: 0 22px 54px rgba(15, 41, 40, 0.07);
-        --serif: 'Cormorant Garamond', Georgia, serif;
-        --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--sans);
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body {
-        margin: 0;
-        background:
-          radial-gradient(850px 560px at 88% 4%, rgba(220, 233, 228, 0.72), transparent 62%),
-          radial-gradient(620px 440px at 8% 30%, rgba(184, 149, 92, 0.07), transparent 62%),
-          var(--bg);
-        line-height: 1.6;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      input,
-      select {
-        font: inherit;
-      }
-
-      .container {
-        width: min(1160px, calc(100% - 2.5rem));
-        margin-inline: auto;
-      }
-
-      /* Demo disclosure */
-      .demo-notice {
-        padding: 0.8rem 0;
-        background: #fff4d6;
-        border-bottom: 1px solid #d9b75f;
-        color: #3d2c05;
-        font-size: 0.9rem;
-      }
-
-      .demo-notice .container {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.25rem 1.5rem;
-      }
-
-      .demo-notice p {
-        margin: 0;
-        max-width: 52rem;
-      }
-
-      .demo-notice a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        font-weight: 700;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
-
-      /* Navbar */
-      .header {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        background: rgba(250, 249, 246, 0.84);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 76px;
-        gap: 1.5rem;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-      }
-
-      .brand-mark {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: var(--teal);
-        display: grid;
-        place-items: center;
-        color: #faf9f6;
-      }
-
-      .brand-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
-      }
-
-      .brand-name {
-        font-family: var(--serif);
-        font-size: 1.42rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        color: var(--teal);
-      }
-
-      .brand-sub {
-        font-size: 0.67rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--gold);
-        font-weight: 600;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.9rem;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--ink-muted);
-      }
-
-      .nav-links a:hover {
-        color: var(--teal);
-      }
-
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-      }
-
-      .lang-pill {
-        display: inline-flex;
-        padding: 3px;
-        border-radius: 999px;
-        background: var(--sage);
-        border: 1px solid var(--border);
-      }
-
-      .lang-pill button {
-        border: 0;
-        background: transparent;
-        padding: 0.28rem 0.62rem;
-        border-radius: 999px;
-        font-size: 0.74rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        cursor: pointer;
-      }
-
-      .lang-pill button.active {
-        background: var(--surface);
-        color: var(--teal);
-        box-shadow: 0 2px 6px rgba(15, 41, 40, 0.08);
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.76rem 1.45rem;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
-      }
-
-      .btn:hover {
-        transform: translateY(-1px);
-      }
-
-      .btn-teal {
-        background: var(--teal);
-        color: #faf9f6;
-        box-shadow: 0 10px 26px rgba(15, 41, 40, 0.16);
-      }
-
-      .btn-teal:hover {
-        background: var(--teal-mid);
-      }
-
-      .btn-outline {
-        background: var(--surface);
-        color: var(--teal);
-        border-color: rgba(15, 41, 40, 0.18);
-      }
-
-      .btn-outline:hover {
-        background: var(--sage);
-      }
-
-      /* Hero */
-      .hero {
-        padding: 4.2rem 0 4.5rem;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.08fr 0.92fr;
-        gap: 3.4rem;
-        align-items: center;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.42rem 0.95rem;
-        border-radius: 999px;
-        background: var(--sage);
-        border: 1px solid rgba(29, 83, 79, 0.14);
-        font-size: 0.74rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--teal-mid);
-        margin-bottom: 1.4rem;
-      }
-
-      .eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--gold);
-      }
-
-      .hero-title {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(2.8rem, 5.2vw, 4.45rem);
-        line-height: 1.04;
-        font-weight: 600;
-        color: var(--teal);
-        letter-spacing: -0.02em;
-      }
-
-      .hero-title em {
-        font-style: italic;
-        color: var(--teal-soft);
-        font-weight: 500;
-      }
-
-      .hero-desc {
-        margin: 1.35rem 0 2rem;
-        font-size: 1.04rem;
-        color: var(--ink-muted);
-        max-width: 520px;
-      }
-
-      .hero-ctas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        margin-bottom: 2.6rem;
-      }
-
-      .trust-strip {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-        padding-top: 1.65rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .trust-num {
-        font-family: var(--serif);
-        font-size: 1.85rem;
-        font-weight: 700;
-        color: var(--teal);
-        line-height: 1.1;
-      }
-
-      .trust-label {
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-        margin-top: 0.2rem;
-      }
-
-      /* Hero Right — Luxury Clinic Visual Card */
-      .hero-visual {
-        position: relative;
-      }
-
-      .clinic-frame {
-        position: relative;
-        border-radius: 28px;
-        padding: 2rem;
-        background: linear-gradient(155deg, #102c2b 0%, #1a4743 58%, #245c56 100%);
-        color: #faf9f6;
-        box-shadow: 0 32px 72px rgba(15, 41, 40, 0.22);
-        overflow: hidden;
-      }
-
-      .clinic-frame::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image:
-          radial-gradient(circle at 85% 15%, rgba(184, 149, 92, 0.24), transparent 44%),
-          linear-gradient(to right, rgba(250, 249, 246, 0.045) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(250, 249, 246, 0.045) 1px, transparent 1px);
-        background-size: 100% 100%, 40px 40px, 40px 40px;
-        pointer-events: none;
-      }
-
-      .frame-top {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1.6rem;
-      }
-
-      .live-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.35rem 0.78rem;
-        border-radius: 999px;
-        background: rgba(250, 249, 246, 0.12);
-        border: 1px solid rgba(250, 249, 246, 0.18);
-        font-size: 0.75rem;
-        font-weight: 500;
-      }
-
-      .live-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #5eead4;
-      }
-
-      .frame-code {
-        font-size: 0.73rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: rgba(250, 249, 246, 0.65);
-      }
-
-      .smile-blueprint {
-        position: relative;
-        border-radius: 20px;
-        background: rgba(250, 249, 246, 0.07);
-        border: 1px solid rgba(250, 249, 246, 0.14);
-        padding: 1.35rem;
-        margin-bottom: 1.25rem;
-      }
-
-      .blueprint-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 0.9rem;
-      }
-
-      .blueprint-title {
-        font-family: var(--serif);
-        font-size: 1.35rem;
-        font-weight: 600;
-      }
-
-      .blueprint-tag {
-        font-size: 0.72rem;
-        padding: 0.22rem 0.6rem;
-        border-radius: 999px;
-        background: rgba(184, 149, 92, 0.24);
-        color: #f3dfb9;
-        font-weight: 600;
-      }
-
-      .metric-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.7rem;
-        margin-top: 0.9rem;
-      }
-
-      .mini-stat {
-        padding: 0.7rem 0.8rem;
-        border-radius: 12px;
-        background: rgba(15, 41, 40, 0.42);
-        border: 1px solid rgba(250, 249, 246, 0.1);
-      }
-
-      .mini-stat small {
-        display: block;
-        font-size: 0.68rem;
-        color: rgba(250, 249, 246, 0.66);
-      }
-
-      .mini-stat strong {
-        font-size: 0.95rem;
-        color: #ffffff;
-      }
-
-      .appt-card {
-        position: relative;
-        border-radius: 18px;
-        background: #faf9f6;
-        color: var(--teal);
-        padding: 1.1rem 1.25rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      .appt-info strong {
-        display: block;
-        font-size: 0.94rem;
-      }
-
-      .appt-info span {
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-      }
-
-      .appt-pill {
-        padding: 0.36rem 0.78rem;
-        border-radius: 999px;
-        background: var(--sage);
-        color: var(--teal-mid);
-        font-size: 0.76rem;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      /* Sections */
-      .section {
-        padding: 4.6rem 0;
-      }
-
-      .section-head {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
-        flex-wrap: wrap;
-      }
-
-      .section-kicker {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        font-weight: 700;
-        color: var(--gold);
-        margin-bottom: 0.55rem;
-      }
-
-      .section-title {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(2.1rem, 3.6vw, 3rem);
-        line-height: 1.1;
-        color: var(--teal);
-      }
-
-      .section-sub {
-        margin: 0;
-        max-width: 440px;
-        color: var(--ink-muted);
-        font-size: 0.96rem;
-      }
-
-      /* Treatments Grid */
-      .treatments-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-
-      .treatment-card {
-        padding: 1.75rem;
-        border-radius: 22px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        transition: transform 200ms ease, border-color 200ms ease;
-      }
-
-      .treatment-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(29, 83, 79, 0.28);
-      }
-
-      .t-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: var(--sage);
-        color: var(--teal-mid);
-        display: grid;
-        place-items: center;
-        font-size: 1.15rem;
-        margin-bottom: 1.15rem;
-      }
-
-      .treatment-card h3 {
-        margin: 0 0 0.5rem;
-        font-size: 1.14rem;
-        color: var(--teal);
-      }
-
-      .treatment-card p {
-        margin: 0 0 1.1rem;
-        font-size: 0.9rem;
-        color: var(--ink-muted);
-      }
-
-      .t-meta {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--teal-soft);
-      }
-
-      /* Booking Band */
-      .booking-band {
-        border-radius: 28px;
-        background: var(--teal);
-        color: #faf9f6;
-        padding: 3rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-        align-items: center;
-      }
-
-      .booking-band h2 {
-        margin: 0.4rem 0 0.9rem;
-        font-family: var(--serif);
-        font-size: clamp(2rem, 3.4vw, 2.8rem);
-        line-height: 1.1;
-      }
-
-      .booking-band p {
-        margin: 0;
-        color: rgba(250, 249, 246, 0.76);
-      }
-
-      .booking-form {
-        background: var(--surface);
-        color: var(--ink);
-        border-radius: 20px;
-        padding: 1.6rem;
-        display: grid;
-        gap: 0.85rem;
-      }
-
-      .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
-      }
-
-      .booking-form input,
-      .booking-form select {
-        width: 100%;
-        padding: 0.78rem 0.95rem;
-        border-radius: 12px;
-        border: 1px solid rgba(15, 41, 40, 0.16);
-        background: var(--bg);
-        color: var(--ink);
-        font-size: 0.9rem;
-      }
-
-      .form-msg {
-        display: none;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--teal-mid);
-        background: var(--sage);
-        padding: 0.65rem 0.9rem;
-        border-radius: 10px;
-      }
-
-      .form-msg.show {
-        display: block;
-      }
-
-      /* Reviews */
-      .reviews-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-
-      .review-card {
-        padding: 1.65rem;
-        border-radius: 20px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-      }
-
-      .stars {
-        color: var(--gold);
-        letter-spacing: 2px;
-        font-size: 0.9rem;
-        margin-bottom: 0.8rem;
-      }
-
-      .review-card p {
-        margin: 0 0 1.1rem;
-        font-size: 0.92rem;
-        color: var(--ink-muted);
-      }
-
-      .reviewer strong {
-        display: block;
-        font-size: 0.9rem;
-        color: var(--teal);
-      }
-
-      .reviewer span {
-        font-size: 0.78rem;
-        color: var(--ink-muted);
-      }
-
-      /* Footer */
-      .footer {
-        padding: 2.4rem 0;
-        border-top: 1px solid var(--border);
-        font-size: 0.84rem;
-        color: var(--ink-muted);
-      }
-
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      @media (max-width: 960px) {
-        .nav-links {
-          display: none;
-        }
-        .hero-grid,
-        .booking-band {
-          grid-template-columns: 1fr;
-        }
-        .treatments-grid,
-        .reviews-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 400px) {
-        .lang-pill {
-          display: none;
-        }
-        .form-row,
-        .hero-grid > * {
-          min-width: 0;
-        }
-      }
-    </style>
+    <meta name="theme-color" content="#102f2c" />
+    <link rel="icon" type="image/svg+xml" href="images/aurelia-mark.svg" />
+    <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script src="app.js?v=2"></script>
   </head>
   <body>
-    <aside class="demo-notice" aria-label="Demo uyarısı">
-      <div class="container">
-        <p>
-          <strong>Bu bir tasarım demosudur. Gerçek randevu oluşturulmaz ve bilgileriniz gönderilmez.</strong>
-          Klinik, hekim, puan ve yorumlar kurgusaldır.
-        </p>
-        <a href="/">Rynia Studios’a dön</a>
-      </div>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="mark" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4 35V16a12 12 0 0 1 24 0v19" />
+        <path d="M4 20.5c5.5 6.6 18.5 6.6 24 0" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M0 6h22M17 1l5 5-5 5" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#icerik" data-en="Skip to content">İçeriğe geç</a>
+
+    <aside class="notice" id="bildirim" aria-label="Demo bildirimi" data-en-aria-label="Demo notice">
+      <p><span data-en="Fictional design demo.">Kurgusal tasarım demosu.</span> <span class="notice__more" data-en="The clinic is not real and no appointments are made.">Klinik gerçek değildir, randevu oluşturulmaz.</span></p>
+      <a href="/" data-en="Back to Rynia Studios">Rynia Studios’a dön</a>
     </aside>
-    <header class="header">
-      <div class="container nav">
-        <a class="brand" href="#">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 3c-4 0-7 2.8-7 6.5 0 3.2 1.4 5.4 2.3 8.4.4 1.4 1.3 2.6 2.2 2.6 1 0 1.3-1.4 1.8-3 .2-.7.4-1.2.7-1.2s.5.5.7 1.2c.5 1.6.8 3 1.8 3 .9 0 1.8-1.2 2.2-2.6.9-3 2.3-5.2 2.3-8.4C19 5.8 16 3 12 3Z" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">Aurelia</span>
-            <span class="brand-sub">Dental Studio</span>
-          </span>
+
+    <header class="header" id="ust">
+      <div class="header__in">
+        <a class="brand" href="#ust" aria-label="Aurelia Dental Studio, sayfa başı" data-en-aria-label="Aurelia Dental Studio, top of page">
+          <svg class="brand__mark" aria-hidden="true"><use href="#mark" /></svg>
+          <span class="brand__text" lang="en"><span class="brand__name">Aurelia</span><span class="brand__sub">DENTAL STUDIO</span></span>
         </a>
 
-        <nav class="nav-links">
-          <a href="#tedaviler">Tedaviler</a>
-          <a href="#yorumlar">Hasta Yorumları</a>
-          <a href="#randevu">Randevu</a>
-        </nav>
-
-        <div class="nav-right">
-          <div class="lang-pill" aria-label="Dil">
-            <button type="button" class="active">TR</button>
-            <button type="button">EN</button>
+        <div class="menu" id="menu">
+          <nav class="menu__nav" aria-label="Ana menü" data-en-aria-label="Main menu">
+            <a href="#klinik" data-en="The Studio">Klinik</a>
+            <a href="#tedaviler" data-en="Treatments">Tedaviler</a>
+            <a href="#hekimimiz" data-en="Our Dentist">Hekimimiz</a>
+            <a href="#ilk-ziyaret" data-en="First Visit">İlk Ziyaret</a>
+          </nav>
+          <div class="lang" role="group" aria-label="Dil seçimi" data-en-aria-label="Language">
+            <a href="?lang=tr" lang="tr" hreflang="tr" data-lang="tr" aria-label="TR, Türkçe">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="?lang=en" lang="en" hreflang="en" data-lang="en" aria-label="EN, English">EN</a>
           </div>
-          <a class="btn btn-teal" href="#randevu">Randevu Al</a>
         </div>
+
+        <a class="btn btn--small" href="#randevu" data-en="Book a Visit">Randevu Al</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><span></span><span></span></button>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span>Nişantaşı, İstanbul · Dijital Gülüş Tasarımı</span>
-            </div>
-            <h1 class="hero-title">
-              Doğal estetik, bilimsel <em>hassasiyet.</em>
+    <main id="icerik" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__grid">
+          <div class="hero__text">
+            <p class="hero__place" data-en="NİŞANTAŞI · ISTANBUL">NİŞANTAŞI · İSTANBUL</p>
+            <h1 id="hero-title">
+              <span class="line"><span data-en="Your smile,">Gülüşünüzün</span></span>
+              <span class="line"><em data-en="naturally.">doğal hâli.</em></span>
             </h1>
-            <p class="hero-desc">
-              Aurelia Dental Studio’da 3D dijital tarama, minimal invaziv estetik diş hekimliği ve sakin klinik deneyimiyle gülüşünüzü yüz oranlarınıza özel olarak tasarlıyoruz.
-            </p>
-            <div class="hero-ctas">
-              <a class="btn btn-teal" href="#randevu">Ücretsiz Ön Görüşme →</a>
-              <a class="btn btn-outline" href="#tedaviler">Tedavileri İncele</a>
-            </div>
-            <div class="trust-strip">
-              <div>
-                <div class="trust-num">4.9 / 5</div>
-                <div class="trust-label">640+ Doğrulanmış Hasta</div>
-              </div>
-              <div>
-                <div class="trust-num">14 Yıl</div>
-                <div class="trust-label">Uzman Hekim Kadrosu</div>
-              </div>
-              <div>
-                <div class="trust-num">3D iTero</div>
-                <div class="trust-label">Ağrısız Dijital Ölçüm</div>
-              </div>
+            <p class="hero__lead" data-en="Aesthetic dentistry and digital planning, brought together in a calm clinic where the time is yours.">Estetik diş hekimliği ve dijital planlamayı, size ayrılmış sakin bir klinik deneyiminde buluşturuyoruz.</p>
+            <div class="hero__cta">
+              <a class="btn" href="#randevu"><span data-en="Book a Visit">Randevu Al</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></a>
+              <a class="link" href="#tedaviler" data-en="Explore treatments">Tedavileri keşfet</a>
             </div>
           </div>
-
-          <div class="hero-visual">
-            <div class="clinic-frame">
-              <div class="frame-top">
-                <span class="live-badge">
-                  <span class="live-dot"></span>
-                  Bugün 2 Müsait Randevu
-                </span>
-                <span class="frame-code">ISO-9001 · TR-IST</span>
-              </div>
-
-              <div class="smile-blueprint">
-                <div class="blueprint-header">
-                  <span class="blueprint-title">Dijital Gülüş Analizi</span>
-                  <span class="blueprint-tag">3D Simülasyon</span>
-                </div>
-                <svg viewBox="0 0 420 120" fill="none" style="width:100%;height:auto;display:block;">
-                  <path d="M18 82 C95 28, 325 28, 402 82" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 6" opacity="0.7" />
-                  <path d="M44 68 C122 36, 298 36, 376 68" stroke="#f3dfb9" stroke-width="2.2" />
-                  <circle cx="110" cy="48" r="5" fill="#5eead4" />
-                  <circle cx="210" cy="39" r="6" fill="#f3dfb9" />
-                  <circle cx="310" cy="48" r="5" fill="#5eead4" />
-                  <line x1="210" y1="12" x2="210" y2="108" stroke="rgba(250,249,246,0.22)" stroke-dasharray="3 4" />
-                  <text x="210" y="98" text-anchor="middle" fill="rgba(250,249,246,0.72)" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Altın Oran Simetri Eksenleri · %99.2 Uyum</text>
-                </svg>
-                <div class="metric-row">
-                  <div class="mini-stat">
-                    <small>Tedavi Süresi</small>
-                    <strong>3–5 Gün</strong>
-                  </div>
-                  <div class="mini-stat">
-                    <small>Ağrı Skoru</small>
-                    <strong>Minimal</strong>
-                  </div>
-                  <div class="mini-stat">
-                    <small>Garanti</small>
-                    <strong>10 Yıl</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div class="appt-card">
-                <div class="appt-info">
-                  <strong>Dt. Selin Karahan · Estetik Uzmanı</strong>
-                  <span>Ön Muayene &amp; 3D Tarama · 30 dk</span>
-                </div>
-                <span class="appt-pill">Online Onay</span>
-              </div>
-            </div>
-          </div>
+          <picture class="hero__photo">
+            <source media="(max-width: 699px)" type="image/webp" width="1024" height="1536" sizes="(min-resolution: 2.5dppx) 70vw, 100vw" srcset="images/hero-atrium-mobile-480.webp 480w, images/hero-atrium-mobile-640.webp 640w, images/hero-atrium-mobile-828.webp 828w, images/hero-atrium-mobile-1024.webp 1024w" />
+            <img src="images/hero-atrium-1024.webp" width="1536" height="1024" sizes="(min-width: 960px) 67vw, 100vw" srcset="images/hero-atrium-768.webp 768w, images/hero-atrium-1024.webp 1024w, images/hero-atrium-1280.webp 1280w, images/hero-atrium-1536.webp 1536w" fetchpriority="high" alt="Kavisli petrol yeşili duvarın önünde traverten resepsiyon bankosu, zeytin dalı ve uzun pirinç sarkıt" data-en-alt="Travertine reception desk with an olive branch and a long brass pendant, in front of a curved deep petrol wall" />
+          </picture>
         </div>
       </section>
 
-      <section class="section" id="tedaviler">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Uzmanlık Alanlarımız</div>
-              <h2 class="section-title">Her gülüşe özel bilimsel yaklaşım.</h2>
-            </div>
-            <p class="section-sub">
-              Modern dijital diş hekimliği protokolleriyle doğal görünümü koruyan, uzun ömürlü ve konforlu tedaviler.
-            </p>
-          </div>
+      <section class="studio wrap" id="klinik" aria-labelledby="studio-title">
+        <div class="studio__text reveal">
+          <h2 id="studio-title"><span data-en="A good experience">İyi bir deneyim,</span> <span data-en="begins at the door.">daha kapıdan girerken başlar.</span></h2>
+          <p data-en="Aurelia is imagined on one floor of an old Nişantaşı apartment building, arranged around its daylight. Travertine, oak and linen were chosen to feel more like a home than a waiting room.">Aurelia, Nişantaşı’nda eski bir apartman katında, gün ışığına göre kurgulandı. Traverten, meşe ve keten, bekleme odasından çok bir evi hatırlatsın diye seçildi.</p>
+          <p data-en="The way of working is just as plain: listen first, explain the options clearly, and suggest only what is needed.">Çalışma biçimimiz de aynı sadelikte: önce dinler, seçenekleri açıkça anlatır, yalnızca gerekeni öneririz.</p>
+          <p class="studio__idea" data-en="Natural aesthetics, scientific precision.">Doğal estetik, bilimsel hassasiyet.</p>
+        </div>
+        <figure class="studio__main reveal">
+          <img loading="lazy" src="images/studio-reception-768.webp" width="1024" height="1536" sizes="(min-width: 960px) min(46vw, 670px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/studio-reception-480.webp 480w, images/studio-reception-768.webp 768w, images/studio-reception-1024.webp 1024w" alt="Resepsiyon bankosunun kavisli köşesi, yüksek pencereden giren gün ışığı" data-en-alt="The curved corner of the reception desk in daylight from a tall window" />
+        </figure>
+        <figure class="studio__detail reveal">
+          <img loading="lazy" src="images/studio-material-detail-360.webp" width="1254" height="1254" sizes="(min-width: 960px) min(24vw, 330px), (max-width: 699px) and (min-resolution: 2.5dppx) 39vw, 58vw" srcset="images/studio-material-detail-360.webp 360w, images/studio-material-detail-640.webp 640w, images/studio-material-detail-960.webp 960w" alt="Traverten yüzeye düşen zeytin yaprağı gölgeleri ve seramik vazo" data-en-alt="Olive leaf shadows on travertine beside a ceramic vase" />
+        </figure>
+      </section>
 
-          <div class="treatments-grid">
-            <article class="treatment-card">
-              <div class="t-icon">✦</div>
-              <h3>Dijital Gülüş Tasarımı</h3>
-              <p>Tedaviye başlamadan önce 3D tarama ile yeni gülüşünüzü ekran üzerinde ve ağız içi provada birebir görün.</p>
-              <span class="t-meta">2 Seans · Kişiye Özel Plan</span>
-            </article>
-            <article class="treatment-card">
-              <div class="t-icon">◈</div>
-              <h3>Porselen Lamina (Veneer)</h3>
-              <p>Diş dokusuna minimum müdahale ile doğal ışık geçirgenliğine sahip, ince yaprak porselen uygulamaları.</p>
-              <span class="t-meta">4–5 Gün · E.max Porselen</span>
-            </article>
-            <article class="treatment-card">
-              <div class="t-icon">◎</div>
-              <h3>Şeffaf Plak (Ortodonti)</h3>
-              <p>Tel görünümü olmadan, çıkarılabilir ve tamamen şeffaf dijital plaklarla konforlu diş hizalama.</p>
-              <span class="t-meta">6–12 Ay · 3D Takip</span>
-            </article>
-          </div>
+      <section class="treat" id="tedaviler" aria-labelledby="treat-title">
+        <div class="wrap">
+          <h2 id="treat-title" class="reveal"><span data-en="Every treatment starts">Her tedavi</span> <em data-en="with an examination.">muayeneyle başlar.</em></h2>
+          <ol class="tx">
+            <li class="tx__item" data-treatment="smile">
+              <h3><button type="button" class="tx__btn" aria-controls="tx-smile"><span class="tx__num">01</span><span class="tx__name" data-en="Digital Smile Design">Dijital Gülüş Tasarımı</span></button></h3>
+              <div class="tx__body" id="tx-smile"><div>
+                <p data-en="We look at the proportions of your teeth, lips and face together, using an intraoral scan and photographs. You see a possible result on screen and talk it through with your dentist before any treatment begins.">Ağız içi tarama ve fotoğraflarla dişlerinizin, dudaklarınızın ve yüzünüzün oranlarını birlikte değerlendiririz. Olası sonucu tedavi başlamadan ekranda görür, hekiminizle konuşursunuz.</p>
+                <a class="link" href="#randevu"><span data-en="Book for this treatment">Bu tedavi için randevu</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div></div>
+              <figure class="tx__photo"><div><img loading="lazy" src="images/treatment-smile-design-960.webp" width="1536" height="1024" sizes="(min-width: 960px) min(64vw, 900px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/treatment-smile-design-640.webp 640w, images/treatment-smile-design-960.webp 960w, images/treatment-smile-design-1280.webp 1280w" alt="Ağız içi tarayıcı ve ekranda üç boyutlu diş modeli" data-en-alt="An intraoral scanner and a three-dimensional dental model on screen" /></div></figure>
+            </li>
+            <li class="tx__item" data-treatment="veneer">
+              <h3><button type="button" class="tx__btn" aria-controls="tx-veneer"><span class="tx__num">02</span><span class="tx__name" data-en="Porcelain Veneers">Porselen Lamina</span></button></h3>
+              <div class="tx__body" id="tx-veneer"><div>
+                <p data-en="Thin porcelain shells bonded to the front of the teeth. They can be considered for colour, shape or small gaps. Whether they suit your teeth is decided after an examination.">Dişin ön yüzeyine yapıştırılan ince porselen yapraklardır. Renk, biçim ya da küçük aralıklar için düşünülebilir. Dişinize uygun olup olmadığına muayeneden sonra karar verilir.</p>
+                <a class="link" href="#randevu"><span data-en="Book for this treatment">Bu tedavi için randevu</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div></div>
+              <figure class="tx__photo"><div><img loading="lazy" src="images/treatment-veneers-960.webp" width="1536" height="1024" sizes="(min-width: 960px) min(64vw, 900px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/treatment-veneers-640.webp 640w, images/treatment-veneers-960.webp 960w, images/treatment-veneers-1280.webp 1280w" alt="Cımbızla tutulan yarı saydam porselen lamina" data-en-alt="A translucent porcelain veneer held in tweezers" /></div></figure>
+            </li>
+            <li class="tx__item" data-treatment="aligner">
+              <h3><button type="button" class="tx__btn" aria-controls="tx-aligner"><span class="tx__num">03</span><span class="tx__name" data-en="Clear Aligners">Şeffaf Plak</span></button></h3>
+              <div class="tx__body" id="tx-aligner"><div>
+                <p data-en="Removable, transparent trays intended to straighten teeth in stages. They need to be worn consistently. Scope and duration depend on a digital scan and your dentist’s assessment.">Dişleri kademeli olarak hizalamayı amaçlayan, çıkarılabilir saydam plaklardır. Düzenli kullanım gerektirir. Kapsamı ve süresi dijital ölçüm ve hekim değerlendirmesiyle belirlenir.</p>
+                <a class="link" href="#randevu"><span data-en="Book for this treatment">Bu tedavi için randevu</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div></div>
+              <figure class="tx__photo"><div><img loading="lazy" src="images/treatment-aligners-960.webp" width="1536" height="1024" sizes="(min-width: 960px) min(64vw, 900px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/treatment-aligners-640.webp 640w, images/treatment-aligners-960.webp 960w, images/treatment-aligners-1280.webp 1280w" alt="Petrol yeşili yüzey üzerinde şeffaf ortodontik plak" data-en-alt="A clear orthodontic aligner on a deep green surface" /></div></figure>
+            </li>
+            <li class="tx__item" data-treatment="checkup">
+              <h3><button type="button" class="tx__btn" aria-controls="tx-checkup"><span class="tx__num">04</span><span class="tx__name" data-en="General Check-up">Genel Muayene</span></button></h3>
+              <div class="tx__body" id="tx-checkup"><div>
+                <p data-en="An assessment of your teeth, gums and bite. Imaging is requested only if needed. We explain the findings in plain language and set the priorities with you.">Dişlerin, diş etlerinin ve kapanışın birlikte değerlendirildiği kontroldür. Görüntüleme yalnızca gerekirse istenir. Bulguları açıkça anlatır, öncelikleri sizinle sıralarız.</p>
+                <a class="link" href="#randevu"><span data-en="Book for this treatment">Bu tedavi için randevu</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div></div>
+              <figure class="tx__photo"><div><img loading="lazy" src="images/treatment-checkup-960.webp" width="1536" height="1024" sizes="(min-width: 960px) min(64vw, 900px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/treatment-checkup-640.webp 640w, images/treatment-checkup-960.webp 960w, images/treatment-checkup-1280.webp 1280w" alt="Muayene tepsisinde ağız aynası ve presel" data-en-alt="A dental mirror and tweezers on an examination tray" /></div></figure>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="section" id="randevu">
-        <div class="container">
-          <div class="booking-band">
-            <div>
-              <div class="section-kicker" style="color:#f3dfb9;">Hızlı Online Randevu</div>
-              <h2>İlk muayenenizi 30 saniyede planlayın.</h2>
-              <p>
-                Hekim asistanımız seçtiğiniz tarih ve saat aralığı için aynı gün içinde WhatsApp veya telefonla dönüş yapar.
-              </p>
-            </div>
-            <form class="booking-form" id="booking-form" autocomplete="off">
-              <div class="form-row">
-                <input type="text" placeholder="Adınız Soyadınız" required />
-                <input type="tel" placeholder="Telefon (05XX ...)" required />
-              </div>
-              <div class="form-row">
-                <select aria-label="Tedavi seçimi">
-                  <option>Dijital Gülüş Tasarımı</option>
-                  <option>Porselen Lamina</option>
-                  <option>Şeffaf Plak / Ortodonti</option>
-                  <option>Genel Muayene &amp; 3D Tarama</option>
-                </select>
-                <input type="date" aria-label="Tarih" />
-              </div>
-              <button type="submit" class="btn btn-teal">Randevu Talebi Oluştur</button>
-              <div class="form-msg" id="form-msg" role="status"></div>
-            </form>
-          </div>
+      <section class="dentist wrap" id="hekimimiz" aria-labelledby="dentist-title">
+        <h2 id="dentist-title" class="reveal"><span data-en="We start by">Sizi dinleyerek</span> <em data-en="listening.">başlıyoruz.</em></h2>
+        <figure class="dentist__photo reveal">
+          <img loading="lazy" src="images/clinician-portrait-768.webp" width="1024" height="1536" sizes="(min-width: 960px) min(42vw, 560px), (max-width: 699px) and (min-resolution: 2.5dppx) 63vw, 92vw" srcset="images/clinician-portrait-480.webp 480w, images/clinician-portrait-768.webp 768w, images/clinician-portrait-1024.webp 1024w" alt="Beyaz önlüklü, gülümseyen diş hekimi Selin Karahan" data-en-alt="Dentist Selin Karahan, smiling, in a white coat" />
+        </figure>
+        <p class="dentist__quote reveal" data-en="“Good treatment does as much as is needed, and stops there.”">“İyi bir tedavi gerektiği kadarını yapar, orada durur.”</p>
+        <div class="dentist__text reveal">
+          <h3 lang="tr">Dt. Selin Karahan</h3>
+          <p data-en="The first minutes of an appointment need no instruments. We talk about what bothers you, what you would like to change and what you want to keep.">Muayenenin ilk dakikalarında alete gerek yoktur. Sizi rahatsız eden şeyi, neyi değiştirmek ve neyi korumak istediğinizi konuşuruz.</p>
+          <p class="fine" data-en="Selin Karahan is a fictional character created for this portfolio demo.">Selin Karahan, bu portfolyo demosu için yaratılmış kurgusal bir karakterdir.</p>
         </div>
       </section>
 
-      <section class="section" id="yorumlar">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Hasta Deneyimleri</div>
-              <h2 class="section-title">Sakin, şeffaf ve güven veren süreç.</h2>
-            </div>
+      <section class="visit" id="ilk-ziyaret" aria-labelledby="visit-title">
+        <div class="wrap">
+          <h2 id="visit-title" class="reveal"><span data-en="What happens at">İlk ziyaretinizde</span> <em data-en="your first visit?">neler olacak?</em></h2>
+          <ol class="steps">
+            <li class="reveal">
+              <span class="steps__num" aria-hidden="true">01</span>
+              <h3 data-en="Meeting">Tanışma</h3>
+              <p data-en="We talk through your health history, your expectations and, if you have any, your worries about dental treatment.">Sağlık geçmişinizi, beklentilerinizi ve varsa diş tedavisiyle ilgili kaygılarınızı konuşuruz.</p>
+            </li>
+            <li class="reveal">
+              <span class="steps__num" aria-hidden="true">02</span>
+              <h3 data-en="Assessment">Değerlendirme</h3>
+              <p data-en="We examine your teeth and gums. If a scan or X-ray is needed, we explain why before taking it.">Dişlerinizi ve diş etlerinizi inceleriz. Dijital ölçüm ya da röntgen gerekiyorsa nedenini önceden anlatırız.</p>
+            </li>
+            <li class="reveal">
+              <span class="steps__num" aria-hidden="true">03</span>
+              <h3 data-en="Planning">Planlama</h3>
+              <p data-en="Options, estimated timing and costs come together in a written plan. You decide in your own time.">Seçenekleri, tahmini süreyi ve maliyeti yazılı bir planda toplarız. Kararınızı acele etmeden verirsiniz.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="gallery wrap" aria-labelledby="gallery-title">
+        <figure class="gallery__lounge reveal">
+          <img loading="lazy" src="images/gallery-lounge-1024.webp" width="1536" height="1024" sizes="(min-width: 960px) min(62vw, 900px), (max-width: 699px) and (min-resolution: 2.5dppx) 68vw, 100vw" srcset="images/gallery-lounge-640.webp 640w, images/gallery-lounge-1024.webp 1024w, images/gallery-lounge-1536.webp 1536w" alt="Yüksek pencereli bekleme salonu, krem koltuklar ve yuvarlak traverten sehpa" data-en-alt="Waiting lounge with tall windows, cream armchairs and a round travertine table" />
+          <figcaption data-en="Lounge">Bekleme salonu</figcaption>
+        </figure>
+        <div class="gallery__text reveal">
+          <h2 id="gallery-title"><span data-en="Rooms that open">Gün ışığına</span> <em data-en="to daylight.">açılan odalar.</em></h2>
+          <p data-en="The clinic runs along a row of tall windows facing the street. The same stone, oak and petrol green lead from one room to the next.">Klinik, sokağa bakan yüksek pencereler boyunca uzanır. Bir odadan diğerine aynı taş, meşe ve petrol yeşili eşlik eder.</p>
+        </div>
+        <figure class="gallery__light reveal">
+          <img loading="lazy" src="images/gallery-light-detail-320.webp" width="1254" height="1254" sizes="(min-width: 960px) min(20vw, 280px), (max-width: 699px) and (min-resolution: 2.5dppx) 31vw, 46vw" srcset="images/gallery-light-detail-320.webp 320w, images/gallery-light-detail-560.webp 560w, images/gallery-light-detail-840.webp 840w" alt="Meşe duvarda opal camlı pirinç aplik" data-en-alt="A brass wall light with an opal globe on oak panelling" />
+          <figcaption data-en="Brass wall light">Pirinç aplik</figcaption>
+        </figure>
+        <figure class="gallery__corridor reveal">
+          <img loading="lazy" src="images/gallery-corridor-640.webp" width="1024" height="1536" sizes="(min-width: 960px) min(30vw, 430px), (max-width: 699px) and (min-resolution: 2.5dppx) 49vw, 72vw" srcset="images/gallery-corridor-400.webp 400w, images/gallery-corridor-640.webp 640w, images/gallery-corridor-960.webp 960w" alt="Keten perdeli koridorun sonunda muayene odasına açılan kapı" data-en-alt="A corridor with linen curtains leading to the treatment room" />
+          <figcaption data-en="Corridor">Koridor</figcaption>
+        </figure>
+        <figure class="gallery__room reveal">
+          <img loading="lazy" src="images/gallery-treatment-room-960.webp" width="1536" height="1024" sizes="(min-width: 960px) min(52vw, 780px), (max-width: 699px) and (min-resolution: 2.5dppx) 68vw, 100vw" srcset="images/gallery-treatment-room-640.webp 640w, images/gallery-treatment-room-960.webp 960w, images/gallery-treatment-room-1280.webp 1280w" alt="Gün ışığı alan muayene odası, krem hasta koltuğu ve meşe dolaplar" data-en-alt="Daylit treatment room with a cream dental chair and oak cabinets" />
+          <figcaption data-en="Treatment room">Muayene odası</figcaption>
+        </figure>
+      </section>
+
+      <section class="faq wrap" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="reveal"><span data-en="Before">Gelmeden</span> <em data-en="you come.">önce.</em></h2>
+        <div class="faq__list">
+          <details>
+            <summary><span data-en="What happens at the first examination?">İlk muayenede neler yapılır?</span></summary>
+            <p data-en="We take your health history and examine your teeth, gums and bite. An X-ray or digital scan is requested if it is considered necessary. At the end, the findings are explained to you.">Sağlık geçmişiniz alınır; dişleriniz, diş etleriniz ve kapanışınız incelenir. Gerekli görülürse röntgen ya da dijital ölçüm istenir. Muayenenin sonunda bulgular size anlatılır.</p>
+          </details>
+          <details>
+            <summary><span data-en="How is a treatment plan prepared?">Tedavi planı nasıl hazırlanır?</span></summary>
+            <p data-en="The findings, your expectations and your oral health priorities are considered together. If there is more than one option, the benefits, limits and risks of each are explained. No treatment starts without your consent.">Muayene bulguları, beklentileriniz ve ağız sağlığınızın öncelikleri birlikte ele alınır. Birden fazla seçenek varsa her birinin yararları, sınırları ve riskleri açıklanır. Onayınız olmadan tedaviye başlanmaz.</p>
+          </details>
+          <details>
+            <summary><span data-en="How is the length of treatment decided?">Tedavi süresi nasıl belirlenir?</span></summary>
+            <p data-en="It varies from person to person, depending on the type of treatment, the condition of the teeth and gums, and healing. You receive an estimated schedule after the examination, and it may change along the way.">Süre; tedavinin türüne, diş ve diş etlerinin durumuna ve iyileşmeye göre kişiden kişiye değişir. Muayeneden sonra tahmini bir takvim paylaşılır. Bu takvim süreç içinde güncellenebilir.</p>
+          </details>
+          <details>
+            <summary><span data-en="What is a digital scan?">Dijital ölçüm nedir?</span></summary>
+            <p data-en="A small intraoral scanner records your teeth in three dimensions. In many cases it can replace traditional impression material, though some treatments may still need a conventional impression.">Dişlerin, küçük bir ağız içi tarayıcıyla üç boyutlu olarak kaydedilmesidir. Birçok durumda klasik ölçü maddesinin yerini alabilir. Bazı tedavilerde geleneksel ölçü yine de gerekebilir.</p>
+          </details>
+          <details>
+            <summary><span data-en="How can I change my appointment?">Randevumu nasıl değiştirebilirim?</span></summary>
+            <p data-en="Aurelia is a fictional clinic, so there is no real appointment to change. In the demo below, you can edit your selections on the summary step.">Aurelia kurgusal bir klinik olduğu için değiştirilecek gerçek bir randevu yoktur. Aşağıdaki demoda seçimlerinizi özet adımında düzenleyebilirsiniz.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="book" id="randevu" aria-labelledby="book-title">
+        <div class="wrap book__grid">
+          <div class="book__intro reveal">
+            <h2 id="book-title"><span data-en="Try the">Randevu akışını</span> <em data-en="booking flow.">deneyin.</em></h2>
+            <p data-en="This is a two-step demonstration. It does not ask for your name, phone number or email, and your selections never leave this page.">Bu, iki adımlık bir gösterimdir. Ad, telefon ya da e-posta istemez. Seçimleriniz bu sayfadan çıkmaz.</p>
           </div>
 
-          <div class="reviews-grid">
-            <article class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>“İlk kez bir diş kliniğinde hiç gerilmedim. 3D simülasyonla sonucu önceden görmek tüm endişemi aldı.”</p>
-              <div class="reviewer">
-                <strong>Zeynep A.</strong>
-                <span>Porselen Lamina · Nişantaşı</span>
+          <!-- method="dialog" outside a <dialog> never submits, so this stays inert without JavaScript too. -->
+          <form class="bk" id="bk" method="dialog" autocomplete="off" novalidate>
+            <noscript><p class="bk__noscript">Bu demoyu kullanmak için JavaScript gerekir. Form hiçbir koşulda veri göndermez.</p></noscript>
+            <fieldset class="bk__all" disabled>
+              <legend class="sr" data-en="Appointment demo">Randevu demosu</legend>
+
+              <div class="bk__step" data-step="1">
+                <p class="bk__count" data-en="Step 1 of 2">Adım 1 / 2</p>
+                <h3 tabindex="-1" data-en="Make your selections">Seçimlerinizi yapın</h3>
+
+                <fieldset class="bk__group" id="g-treatment" role="radiogroup" aria-describedby="e-treatment">
+                  <legend data-en="Treatment">Tedavi</legend>
+                  <div class="bk__treat">
+                    <label><input type="radio" name="treatment" value="smile" /><span data-en="Digital Smile Design">Dijital Gülüş Tasarımı</span></label>
+                    <label><input type="radio" name="treatment" value="veneer" /><span data-en="Porcelain Veneers">Porselen Lamina</span></label>
+                    <label><input type="radio" name="treatment" value="aligner" /><span data-en="Clear Aligners">Şeffaf Plak</span></label>
+                    <label><input type="radio" name="treatment" value="checkup" /><span data-en="General Check-up">Genel Muayene</span></label>
+                  </div>
+                  <p class="bk__error" id="e-treatment"></p>
+                </fieldset>
+
+                <fieldset class="bk__group" id="g-date" role="radiogroup" aria-describedby="h-date e-date">
+                  <legend data-en="Preferred date">Tercih edilen tarih</legend>
+                  <p class="bk__hint" id="h-date" data-en="Example days. Sundays are not listed.">Örnek günlerdir. Pazar günleri listelenmez.</p>
+                  <div class="days" id="days"></div>
+                  <p class="bk__error" id="e-date"></p>
+                </fieldset>
+
+                <fieldset class="bk__group" id="g-time" role="radiogroup" aria-describedby="h-time e-time">
+                  <legend data-en="Time">Saat</legend>
+                  <p class="bk__hint" id="h-time" data-en="Example hours. They do not reflect real availability.">Örnek saatlerdir. Gerçek müsaitliği göstermez.</p>
+                  <div class="slots">
+                    <label><input type="radio" name="time" value="09:30" /><span>09:30</span></label>
+                    <label><input type="radio" name="time" value="11:00" /><span>11:00</span></label>
+                    <label><input type="radio" name="time" value="13:30" /><span>13:30</span></label>
+                    <label><input type="radio" name="time" value="15:00" /><span>15:00</span></label>
+                    <label><input type="radio" name="time" value="16:30" /><span>16:30</span></label>
+                    <label><input type="radio" name="time" value="18:00" /><span>18:00</span></label>
+                  </div>
+                  <p class="bk__error" id="e-time"></p>
+                </fieldset>
+
+                <button class="btn" type="submit"><span data-en="Continue to summary">Özete geç</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></button>
               </div>
-            </article>
-            <article class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>“Randevu saatinde dakik alındı, her aşama net anlatıldı. Şeffaf plak sürecim tam planlandığı gibi bitti.”</p>
-              <div class="reviewer">
-                <strong>Kerem D.</strong>
-                <span>Şeffaf Plak · İstanbul</span>
+
+              <div class="bk__step" data-step="2" hidden>
+                <p class="bk__count" data-en="Step 2 of 2">Adım 2 / 2</p>
+                <h3 tabindex="-1" data-en="Review your selections">Seçimlerinizi gözden geçirin</h3>
+                <dl class="sum">
+                  <div><dt data-en="Treatment">Tedavi</dt><dd id="s-treatment"></dd><dd><button type="button" class="link" data-edit="treatment" aria-label="Tedaviyi düzenle" data-en-aria-label="Edit treatment" data-en="Edit">Düzenle</button></dd></div>
+                  <div><dt data-en="Date">Tarih</dt><dd id="s-date"></dd><dd><button type="button" class="link" data-edit="date" aria-label="Tarihi düzenle" data-en-aria-label="Edit date" data-en="Edit">Düzenle</button></dd></div>
+                  <div><dt data-en="Time">Saat</dt><dd id="s-time"></dd><dd><button type="button" class="link" data-edit="time" aria-label="Saati düzenle" data-en-aria-label="Edit time" data-en="Edit">Düzenle</button></dd></div>
+                </dl>
+                <p class="bk__hint" data-en="Completing the demo does not create an appointment.">Demoyu tamamlamak bir randevu oluşturmaz.</p>
+                <button class="btn" type="submit"><span data-en="Complete demo">Demoyu tamamla</span><svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg></button>
               </div>
-            </article>
-            <article class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>“Londra’dan geldim, 5 günde tüm dijital gülüş tasarımım doğal ve ağrısız şekilde tamamlandı.”</p>
-              <div class="reviewer">
-                <strong>Claire M.</strong>
-                <span>Smile Design · London, UK</span>
+
+              <div class="bk__step bk__done" data-step="3" hidden>
+                <svg class="bk__mark" aria-hidden="true"><use href="#mark" /></svg>
+                <h3 tabindex="-1" data-en="Demo complete.">Demo tamamlandı.</h3>
+                <p data-en="You have successfully tried the booking flow. No real appointment was created and no information was sent.">Randevu akışını başarıyla deneyimlediniz. Gerçek bir randevu oluşturulmadı ve herhangi bir bilgi gönderilmedi.</p>
+                <button class="btn btn--line" type="button" id="restart" data-en="Start again">Baştan başla</button>
               </div>
-            </article>
-          </div>
+            </fieldset>
+            <p class="sr" id="bk-status" role="status"></p>
+          </form>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="container footer-inner">
-        <span>© 2026 Aurelia Dental Studio · Teşvikiye, Nişantaşı / İstanbul</span>
-        <span>Konsept Web Tasarım Vitrini · Rynia Studio</span>
+      <div class="wrap">
+        <div class="footer__brand"><p class="footer__word" lang="en">Aurelia</p></div>
+        <div class="footer__row">
+          <nav aria-label="Alt menü" data-en-aria-label="Footer menu">
+            <a href="#klinik" data-en="The Studio">Klinik</a>
+            <a href="#tedaviler" data-en="Treatments">Tedaviler</a>
+            <a href="#hekimimiz" data-en="Our Dentist">Hekimimiz</a>
+            <a href="#ilk-ziyaret" data-en="First Visit">İlk Ziyaret</a>
+            <a href="#randevu" data-en="Book a Visit">Randevu Al</a>
+          </nav>
+          <div class="footer__place">
+            <p data-en="Nişantaşı, Istanbul">Nişantaşı, İstanbul</p>
+            <div class="lang" role="group" aria-label="Dil seçimi" data-en-aria-label="Language">
+              <a href="?lang=tr" lang="tr" hreflang="tr" data-lang="tr" aria-label="TR, Türkçe">TR</a>
+              <span aria-hidden="true">/</span>
+              <a href="?lang=en" lang="en" hreflang="en" data-lang="en" aria-label="EN, English">EN</a>
+            </div>
+          </div>
+          <p class="footer__note" data-en="Aurelia Dental Studio is a fictional portfolio project. The clinic and the dentist are not real, and the photographs are illustrative. Nothing here is medical advice.">Aurelia Dental Studio kurgusal bir portfolyo çalışmasıdır. Klinik ve hekim gerçek değildir, fotoğraflar temsilidir. Buradaki bilgiler tıbbi tavsiye yerine geçmez.</p>
+        </div>
+        <p class="footer__by"><span data-en="Design and development:">Tasarım ve geliştirme:</span> <a href="https://ryniastudios.com.tr/" lang="en">Rynia Studios</a></p>
       </div>
     </footer>
-
-    <script>
-      document.getElementById('booking-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const message = document.getElementById('form-msg');
-        message.textContent = 'Bu bir demo formudur. Randevu oluşturulmadı ve bilgileriniz gönderilmedi.';
-        message.classList.add('show');
-        e.target.reset();
-      });
-    </script>
   </body>
 </html>

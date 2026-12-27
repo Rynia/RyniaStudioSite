@@ -11,7 +11,10 @@ export const SITE = {
   themeColor: '#090c0a',
   ogImage: '/og/rynia-studios.jpg',
   paths: { tr: '/', en: '/en/' },
-  privacy: '/studio-privacy.html',
+  // Cloudflare Pages redirects *.html, so link to the final URLs.
+  privacy: '/studio-privacy',
+  cookies: '/cerez-politikasi',
+  terms: '/kullanim-kosullari',
 } as const;
 
 export const SOCIAL = {

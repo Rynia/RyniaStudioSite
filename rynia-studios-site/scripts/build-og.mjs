@@ -1,4 +1,4 @@
-// Renders the 1200x630 social image to public/og/rynia-studios.jpg and the Aurelia thumbnail.
+// Renders the 1200x630 social image to public/og/rynia-studios.jpg and the Aurelia screenshots.
 // Usage: node scripts/build-og.mjs   (set CHROME_PATH if Chrome is elsewhere)
 import { mkdir, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -40,11 +40,12 @@ try {
 
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto(pathToFileURL('public/demos/aurelia/index.html').href, { waitUntil: 'networkidle2' });
-  const thumb = await sharp(await page.screenshot({ type: 'png' }))
-    .resize({ width: 480 })
-    .webp({ quality: 80 })
-    .toFile('public/assets/work/aurelia-480.webp');
-  console.log('aurelia', `${thumb.width}x${thumb.height}`, thumb.size);
+  const aurelia = await page.screenshot({ type: 'png' });
+  for (const width of [1440, 800]) {
+    const file = `public/assets/work/aurelia-${width}.webp`;
+    const info = await sharp(aurelia).resize({ width }).webp({ quality: 80 }).toFile(file);
+    console.log(file, `${info.width}x${info.height}`, info.size);
+  }
 } finally {
   await browser.close();
 }
