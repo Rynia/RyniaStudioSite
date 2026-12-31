@@ -27,11 +27,11 @@ export const SOCIAL = {
 } as const;
 
 export const WIREPULSE = {
-  version: '0.7.0',
+  version: '0.8.0',
   downloads: '2,100+',
-  contributors: 11,
-  testsPassed: 72,
-  testsTotal: 72,
+  contributors: 21,
+  testsPassed: 319,
+  testsTotal: 319,
   runtimeDependencies: 0,
   command: 'npx wirepulse studio',
   repo: 'https://github.com/Rynia/wirepulse',
@@ -41,7 +41,7 @@ export const WIREPULSE = {
 
 export const CUNDA = {
   name: 'Özmenler Cunda Enginarcısı',
-  url: 'https://cunda-enginarcisi.pages.dev',
+  url: 'https://cundaenginarcisi.com.tr',
   imageReduction: 94.9,
   reviews: 21,
 } as const;
